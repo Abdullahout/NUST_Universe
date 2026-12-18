@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUST Universe — Admin</title>
+  <style>
+    :root {
+      --bg: #F4F4F4;
+      --surface: #FFFFFF;
+      --subtle: #FAFAFA;
+      --hover: #EFEFEF;
+      --border: #E0E0E0;
+      --border-strong: #BDBDBD;
+      --ink: #111111;
+      --ink-2: #4A4A4A;
+      --ink-3: #767676;
+      --invert-bg: #111111;
+      --invert-ink: #FFFFFF;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid transparent;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-btn:hover { background: var(--hover); color: var(--ink); }
+    .nav-btn.active {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+    }
+    .nav-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.7;
+      margin-left: 4px;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons & Inputs */
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+    }
+    button:hover { background: var(--hover); border-color: var(--border-strong); }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      border-color: var(--invert-bg);
+    }
+    .btn-dark:hover { background: #2B2B2B; border-color: #2B2B2B; }
+    .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+    .btn-xs { padding: 3px 7px; font-size: 11px; border-radius: 5px; }
+    .btn-ghost { background: transparent; border-color: transparent; }
+    .btn-ghost:hover { background: var(--hover); border-color: transparent; }
+    .btn-dashed { border-style: dashed; color: var(--ink-2); }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      outline: none;
+      transition: border-color 0.12s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--ink); }
+    textarea { resize: vertical; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--ink); width: 15px; height: 15px; cursor: pointer; }
+    .mono { font-family: var(--mono); }
+
+    /* Layout */
+    .main {
+      max-width: 1180px;
+      margin: 20px auto 72px;
+      padding: 0 20px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-input { width: 250px; max-width: 100%; }
+
+    /* Cards */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card.dragging { opacity: 0.45; border-style: dashed; border-color: var(--ink); }
+    .card.drag-over { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head-main {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--hover);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .pill-dark {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      border-color: var(--invert-bg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    /* Photo Boxes & Drop Zones */
+    .photo-box {
+      width: 132px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .photo-frame {
+      width: 132px;
+      height: 88px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .photo-frame.drop-active {
+      border: 2px dashed var(--ink);
+      background: var(--hover);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-empty {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-align: center;
+      padding: 6px;
+    }
+    .photo-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .photo-actions button { flex: 1; padding: 3px 5px; font-size: 11px; }
+
+    /* Multi-Photo Strip (Spots) */
+    .photo-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      padding: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .photo-strip.drop-active {
+      border: 2px dashed var(--ink);
+      background: var(--hover);
+    }
+    .photo-tile {
+      width: 126px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-tile-img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+      background: var(--hover);
+      cursor: zoom-in;
+    }
+    .photo-tile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px;
+      gap: 3px;
+      border-top: 1px solid var(--border);
+    }
+    .cover-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #EFEFEF;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.menu-row.drag-over td { border-top: 2px solid var(--ink); }
+    .drag-handle {
+      cursor: grab;
+      color: var(--ink-3);
+      user-select: none;
+      font-family: var(--mono);
+      padding: 2px 4px;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    td input[type="text"], td input[type="number"] {
+      width: 100%;
+      padding: 5px 7px;
+      font-size: 12.5px;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Photo Library Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card.selectable { cursor: pointer; }
+    .media-card.selectable:hover { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .media-card img {
+      width: 100%;
+      height: 108px;
+      object-fit: cover;
+      background: var(--hover);
+      display: block;
+    }
+    .media-meta {
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+    .media-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    /* Collapsible Panel */
+    .collapse-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-top: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .collapse-bar:hover { background: var(--hover); }
+    .collapse-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Modal & Lock Screen */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h2 { margin: 0; font-size: 15px; }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-card {
+      max-width: 380px;
+      margin: 80px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lock-card h2 { margin: 0; font-size: 17px; }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 20px;
+      text-align: center;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .dropzone.drop-active { border-color: var(--ink); background: var(--hover); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      max-width: 380px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: var(--ink-3);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">NU</div>
+        <h1>NUST Universe</h1>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <button type="button" class="nav-btn active" data-tab="cafes-tab">Cafes<span class="nav-count" id="nav-cafes">0</span></button>
+        <button type="button" class="nav-btn" data-tab="marcas-tab">Spots<span class="nav-count" id="nav-marcas">0</span></button>
+        <button type="button" class="nav-btn" data-tab="home-tab">Departments<span class="nav-count" id="nav-depts">0</span></button>
+        <button type="button" class="nav-btn" data-tab="clubs-tab">Clubs<span class="nav-count" id="nav-clubs">0</span></button>
+        <button type="button" class="nav-btn" data-tab="shuttles-tab">Shuttles</button>
+        <button type="button" class="nav-btn" data-tab="photos-tab">Photos<span class="nav-count" id="nav-photos">0</span></button>
+      </nav>
+
+      <div class="top-tools">
+        <button type="button" class="btn-sm" id="key-btn">Key</button>
+        <button type="button" class="btn-sm" id="reload-all-btn">Reload</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Unlock Gate (shown only when server requires X-Admin-Key) -->
+    <section id="auth-gate" class="lock-card hidden">
+      <h2>Admin Key Required</h2>
+      <div id="auth-error" class="pill hidden" style="justify-content:center;padding:6px 10px;"></div>
+      <form id="auth-gate-form" class="stack" style="gap:10px;">
+        <input type="password" id="auth-gate-input" placeholder="Secret Admin Key" autocomplete="current-password" required />
+        <label class="row" style="font-size:12px;color:var(--ink-2);">
+          <input type="checkbox" id="auth-remember" />
+          Remember in this browser
+        </label>
+        <button type="submit" class="btn-dark">Unlock</button>
+      </form>
+    </section>
+
+    <div id="workspace">
+      <!-- ===================== TAB: CAFES & MENUS ===================== -->
+      <section id="cafes-tab" class="tab-panel">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="search" id="cafe-search" class="search-input" placeholder="Filter cafes…" />
+            <button type="button" class="btn-sm" id="cafes-sort-asc">Sort A–Z</button>
+            <button type="button" class="btn-sm" id="cafes-sort-desc">Sort Z–A</button>
+          </div>
+          <button type="button" class="btn-dark" id="toggle-new-cafe">+ New Cafe</button>
+        </div>
+
+        <form id="quick-cafe-form" class="card hidden" style="margin-bottom:14px;">
+          <div class="card-head">
+            <div class="photo-box">
+              <div class="photo-frame" id="qc-frame"></div>
+              <div class="photo-actions">
+                <button type="button" id="qc-upload-btn">Upload</button>
+                <button type="button" id="qc-lib-btn">Library</button>
+              </div>
+              <input type="file" id="qc-file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+            </div>
+            <div class="card-head-main">
+              <div class="form-grid">
+                <div class="field"><label>Name</label><input type="text" id="qc-name" required /></div>
+                <div class="field"><label>Code</label><input type="text" id="qc-shortCode" placeholder="auto" /></div>
+                <div class="field"><label>Zone</label><input type="text" id="qc-zone" placeholder="H-12" /></div>
+                <div class="field"><label>Hours</label><input type="text" id="qc-hours" value="08:00 AM – 09:00 PM" /></div>
+                <div class="field"><label>Price Tier</label><input type="text" id="qc-tier" value="PKR 150 – 600" /></div>
+                <div class="field"><label>Taste</label><input type="number" step="0.1" min="1" max="5" id="qc-taste" value="4.2" /></div>
+                <div class="field"><label>Hygiene</label><input type="number" step="0.1" min="1" max="5" id="qc-hygiene" value="4.2" /></div>
+                <div class="field"><label>Value</label><input type="number" step="0.1" min="1" max="5" id="qc-value" value="4.2" /></div>
+              </div>
+              <div class="row">
+                <button type="submit" class="btn-dark">Add Cafe</button>
+                <button type="button" id="qc-cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div id="cafes-list" class="stack"></div>
+      </section>
+
+      <!-- ===================== TAB: SPOTS (MARCAS) ===================== -->
+      <section id="marcas-tab" class="tab-panel hidden">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="search" id="marca-search" class="search-input" placeholder="Filter spots…" />
+            <button type="button" class="btn-sm" id="marcas-sort-asc">Sort A–Z</button>
+            <button type="button" class="btn-sm" id="marcas-sort-desc">Sort Z–A</button>
+          </div>
+          <button type="button" class="btn-dark" id="toggle-new-marca">+ New Spot</button>
+        </div>
+
+        <form id="quick-marca-form" class="card hidden" style="margin-bottom:14px;">
+          <div class="stack" style="gap:10px;">
+            <div class="form-grid">
+              <div class="field"><label>Name</label><input type="text" id="qm-name" required /></div>
+              <div class="field">
+                <label>Zone</label>
+                <select id="qm-zone">
+                  <option>Academic Core</option>
+                  <option>Nature &amp; Scenic</option>
+                  <option>Student Hubs</option>
+                </select>
+              </div>
+              <div class="field"><label>Preset</label><select id="qm-preset"></select></div>
+              <div class="field"><label>Maps URL / Lat, Lng</label><input type="text" id="qm-coords-paste" placeholder="33.6425, 72.9910" /></div>
+              <div class="field"><label>Lat</label><input type="number" step="0.0001" id="qm-lat" value="33.6425" /></div>
+              <div class="field"><label>Lng</label><input type="number" step="0.0001" id="qm-lng" value="72.9910" /></div>
+              <div class="field"><label>Best Time</label><input type="text" id="qm-time" value="Morning or Sunset" /></div>
+              <div class="field"><label>Caption</label><input type="text" id="qm-summary" /></div>
+            </div>
+            <div class="photo-strip" id="qm-strip"></div>
+            <div class="row">
+              <button type="button" id="qm-upload-btn">Upload Photos</button>
+              <button type="button" id="qm-lib-btn">Pick from Library</button>
+              <input type="file" id="qm-files" accept=".jpg,.jpeg,.png,.webp" multiple class="hidden" />
+              <span style="flex:1"></span>
+              <button type="button" id="qm-cancel">Cancel</button>
+              <button type="submit" class="btn-dark">Add Spot</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="marcas-list" class="stack"></div>
+      </section>
+
+      <!-- ===================== TAB: DEPARTMENTS ===================== -->
+      <section id="home-tab" class="tab-panel hidden">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn-sm" id="depts-sort-asc">Sort A–Z</button>
+          </div>
+          <button type="button" class="btn-dark" id="toggle-new-dept">+ New Department</button>
+        </div>
+
+        <form id="quick-dept-form" class="card hidden" style="margin-bottom:14px;">
+          <div class="card-head">
+            <div class="photo-box">
+              <div class="photo-frame" id="qd-frame"></div>
+              <div class="photo-actions">
+                <button type="button" id="qd-upload-btn">Upload</button>
+                <button type="button" id="qd-lib-btn">Library</button>
+              </div>
+              <input type="file" id="qd-file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+            </div>
+            <div class="card-head-main">
+              <div class="form-grid">
+                <div class="field"><label>Code</label><input type="text" id="qd-code" placeholder="SEECS" required /></div>
+                <div class="field"><label>Name</label><input type="text" id="qd-name" required /></div>
+                <div class="field"><label>Badge</label><input type="text" id="qd-badge" /></div>
+                <div class="field"><label>Story Heading</label><input type="text" id="qd-story-title" /></div>
+                <div class="field"><label>Subtitle</label><input type="text" id="qd-story-sub" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>Stat 1</label><div class="row"><input type="text" id="qd-s1v" placeholder="Value" style="width:45%" /><input type="text" id="qd-s1l" placeholder="Label" style="width:50%" /></div></div>
+                <div class="field"><label>Stat 2</label><div class="row"><input type="text" id="qd-s2v" placeholder="Value" style="width:45%" /><input type="text" id="qd-s2l" placeholder="Label" style="width:50%" /></div></div>
+                <div class="field"><label>Stat 3</label><div class="row"><input type="text" id="qd-s3v" placeholder="Value" style="width:45%" /><input type="text" id="qd-s3l" placeholder="Label" style="width:50%" /></div></div>
+              </div>
+              <div class="field"><label>Section Heading</label><input type="text" id="qd-sec-head" /></div>
+              <div class="field"><label>Section Body</label><textarea id="qd-sec-body" rows="3"></textarea></div>
+              <div class="row">
+                <button type="submit" class="btn-dark">Add Department</button>
+                <button type="button" id="qd-cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div id="depts-list" class="stack"></div>
+      </section>
+
+      <!-- ===================== TAB: CLUBS ===================== -->
+      <section id="clubs-tab" class="tab-panel hidden">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn-sm" id="clubs-sort-asc">Sort A–Z</button>
+          </div>
+          <button type="button" class="btn-dark" id="toggle-new-club">+ New Club</button>
+        </div>
+
+        <form id="quick-club-form" class="card hidden" style="margin-bottom:14px;">
+          <div class="form-grid">
+            <div class="field"><label>Name</label><input type="text" id="qcl-name" required /></div>
+            <div class="field"><label>Acronym</label><input type="text" id="qcl-acronym" placeholder="auto" /></div>
+            <div class="field">
+              <label>Category</label>
+              <select id="qcl-category">
+                <option>Tech &amp; Academic</option>
+                <option>Welfare &amp; SDG</option>
+                <option>Arts &amp; Debate</option>
+                <option>Sports &amp; Adventure</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <button type="submit" class="btn-dark">Add Club</button>
+            <button type="button" id="qcl-cancel">Cancel</button>
+          </div>
+        </form>
+
+        <div id="clubs-list" class="stack"></div>
+      </section>
+
+      <!-- ===================== TAB: SHUTTLES ===================== -->
+      <section id="shuttles-tab" class="tab-panel hidden">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="pill" id="admin-key-status">Key: —</span>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn-sm" id="refresh-shuttle-btn">Refresh Telemetry</button>
+            <button type="button" class="btn-sm" id="reset-model-btn">Reset Model</button>
+          </div>
+        </div>
+
+        <div class="metrics" id="shuttle-metrics"></div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <form id="admin-key-form" class="row">
+            <input type="password" id="admin-key-input" placeholder="New Admin Key (min 6 chars)" style="width:260px;" required />
+            <button type="submit" class="btn-dark btn-sm">Save Key</button>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-title-row" style="margin-bottom:10px;"><h3 class="card-title">Live Shuttles</h3></div>
+            <div id="shuttle-preds-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title-row" style="margin-bottom:10px;"><h3 class="card-title">Stops</h3></div>
+            <div id="shuttle-stops-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title-row" style="margin-bottom:10px;"><h3 class="card-title">Recent Labels</h3></div>
+            <div id="shuttle-samples-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: PHOTOS LIBRARY ===================== -->
+      <section id="photos-tab" class="tab-panel hidden">
+        <div class="dropzone" id="lib-dropzone" style="margin-bottom:14px;">
+          <strong>Drop images here</strong> or click to upload (.jpg, .png, .webp)
+          <input type="file" id="lib-upload-input" accept=".jpg,.jpeg,.png,.webp" multiple class="hidden" />
+        </div>
+        <div id="photos-grid" class="media-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Photo Library Picker Modal -->
+  <div class="modal-backdrop" id="picker-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="picker-title">Choose Photo</h2>
+        <div class="row">
+          <button type="button" class="btn-sm btn-dark" id="picker-upload-btn">Upload New</button>
+          <input type="file" id="picker-upload-input" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+          <button type="button" class="btn-sm" id="picker-close">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="picker-grid" class="media-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal">
+    <img id="lightbox-img" src="" alt="" style="max-width:92vw;max-height:90vh;border-radius:10px;border:1px solid #fff;" />
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    'use strict';
+
+    const KEY_STORAGE = 'nust_admin_key';
+    const H12_PRESETS = [
+      { label: 'H-12 Center', lat: 33.6425, lng: 72.9910 },
+      { label: 'SMME', lat: 33.6369, lng: 72.9896 },
+      { label: 'SEECS', lat: 33.6425, lng: 72.9904 },
+      { label: 'NBS / S3H', lat: 33.6429, lng: 72.9896 },
+      { label: 'Central Library', lat: 33.6423, lng: 72.9920 },
+      { label: 'Concordia 1', lat: 33.6437, lng: 72.9888 },
+      { label: 'Concordia 2', lat: 33.6431, lng: 72.9908 },
+      { label: 'Concordia 3', lat: 33.6458, lng: 72.9922 },
+      { label: 'Concordia 4', lat: 33.6382, lng: 72.9891 },
+      { label: 'NUST Lake', lat: 33.6472, lng: 72.9935 },
+      { label: 'NSTP', lat: 33.6462, lng: 72.9968 },
+      { label: 'SADA', lat: 33.6438, lng: 72.9927 },
+      { label: 'Sports Complex', lat: 33.6468, lng: 72.9912 },
+      { label: 'Hostels (Razi/Zakria)', lat: 33.6400, lng: 72.9872 },
+      { label: 'Main Office', lat: 33.6451, lng: 72.9854 }
+    ];
+
+    let adminKey = sessionStorage.getItem(KEY_STORAGE) || localStorage.getItem(KEY_STORAGE) || '';
+    let store = { cafes: [], clubs: [], marcas: [], departments: [], shuttleLive: null, shuttleModel: null, adminKeyStatus: null };
+    let uploadedFiles = [];
+
+    // Preserved UI state across reloads
+    const openMenuCafes = new Set();
+    const openDetailCafes = new Set();
+    const cafeMenuFilter = new Map(); // cafeId -> { q, cat }
+    let pendingCafePhoto = '';
+    let pendingDeptPhoto = '';
+    let pendingMarcaPhotos = [];
+    let pickerCallback = null;
+
+    let toastTimer = null;
+    function toast(msg) {
+      const elNode = document.getElementById('toast');
+      elNode.textContent = msg;
+      elNode.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elNode.classList.remove('show'), 2400);
+    }
+
+    function el(tag, text, attrs) {
+      const node = document.createElement(tag);
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'onclick') node.addEventListener('click', v);
+          else if (k === 'onchange') node.addEventListener('change', v);
+          else if (k === 'oninput') node.addEventListener('input', v);
+          else if (k === 'class') node.className = String(v);
+          else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v === true ? '' : String(v));
+        }
+      }
+      return node;
+    }
+
+    function clearNode(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    function isRealImg(url) {
+      const u = String(url || '').trim();
+      return u.startsWith('/uploads/') || u.startsWith('http://') || u.startsWith('https://');
+    }
+
+    function formatBytes(b) {
+      if (!b) return '0 B';
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    async function api(method, url, body) {
+      const headers = {};
+      if (adminKey) headers['X-Admin-Key'] = adminKey;
+      const opts = { method, headers };
+      if (body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Failed to read file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f && f.size > 0);
+      const urls = [];
+      for (let i = 0; i < files.length; i++) {
+        toast(`Uploading ${i + 1}/${files.length}…`);
+        const dataBase64 = await fileToBase64(files[i]);
+        const res = await api('POST', '/admin/upload', { filename: files[i].name, dataBase64 });
+        urls.push(res.url);
+      }
+      if (urls.length > 0) await loadUploads();
+      return urls;
+    }
+
+    function wireDropZone(zoneEl, onFiles) {
+      ['dragenter', 'dragover'].forEach((ev) => {
+        zoneEl.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zoneEl.classList.add('drop-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        zoneEl.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zoneEl.classList.remove('drop-active');
+        });
+      });
+      zoneEl.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          onFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    function openLightbox(url) {
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+    document.getElementById('lightbox-modal').addEventListener('click', () => {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    });
+
+    // ---------- PHOTO LIBRARY PICKER MODAL ----------
+    const pickerModal = document.getElementById('picker-modal');
+    function openPhotoPicker(title, onPick) {
+      pickerCallback = onPick;
+      document.getElementById('picker-title').textContent = title || 'Choose Photo';
+      renderPickerGrid();
+      pickerModal.classList.add('open');
+    }
+    function closePhotoPicker() {
+      pickerCallback = null;
+      pickerModal.classList.remove('open');
+    }
+    document.getElementById('picker-close').addEventListener('click', closePhotoPicker);
+    pickerModal.addEventListener('click', (e) => { if (e.target === pickerModal) closePhotoPicker(); });
+
+    document.getElementById('picker-upload-btn').addEventListener('click', () => {
+      document.getElementById('picker-upload-input').click();
+    });
+    document.getElementById('picker-upload-input').addEventListener('change', async (e) => {
+      try {
+        const urls = await uploadFiles(e.target.files);
+        e.target.value = '';
+        if (urls[0] && pickerCallback) {
+          const cb = pickerCallback;
+          closePhotoPicker();
+          await cb(urls[0]);
+        } else {
+          renderPickerGrid();
+        }
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+
+    function renderPickerGrid() {
+      const grid = document.getElementById('picker-grid');
+      clearNode(grid);
+      if (uploadedFiles.length === 0) {
+        grid.appendChild(el('div', 'No uploaded photos yet.', { class: 'empty', style: 'grid-column:1/-1' }));
+        return;
+      }
+      uploadedFiles.forEach((f) => {
+        const card = el('div', null, {
+          class: 'media-card selectable',
+          onclick: async () => {
+            if (pickerCallback) {
+              const cb = pickerCallback;
+              closePhotoPicker();
+              await cb(f.url);
+            }
+          }
+        });
+        card.appendChild(el('img', null, { src: f.url, alt: f.filename, loading: 'lazy' }));
+        const meta = el('div', null, { class: 'media-meta' });
+        meta.append(el('span', f.filename, { class: 'media-name' }), el('span', formatBytes(f.sizeBytes)));
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------- REUSABLE SINGLE PHOTO WIDGET (Upload / Drop / Library / Clear) ----------
+    function buildPhotoBox(currentUrl, { onSet, onClear }) {
+      const box = el('div', null, { class: 'photo-box' });
+      const frame = el('div', null, { class: 'photo-frame', title: 'Click or drop image to replace' });
+      const fileIn = el('input', null, { type: 'file', accept: '.jpg,.jpeg,.png,.webp', class: 'hidden' });
+
+      if (isRealImg(currentUrl)) {
+        const img = el('img', null, { src: currentUrl, alt: 'Photo' });
+        frame.appendChild(img);
+        frame.addEventListener('click', () => openLightbox(currentUrl));
+      } else {
+        frame.appendChild(el('span', 'Drop photo', { class: 'photo-empty' }));
+        frame.addEventListener('click', () => fileIn.click());
+      }
+
+      wireDropZone(frame, async (files) => {
+        try {
+          const urls = await uploadFiles([files[0]]);
+          if (urls[0]) await onSet(urls[0]);
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      fileIn.addEventListener('change', async () => {
+        try {
+          const urls = await uploadFiles(fileIn.files);
+          fileIn.value = '';
+          if (urls[0]) await onSet(urls[0]);
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      const actions = el('div', null, { class: 'photo-actions' });
+      actions.appendChild(el('button', isRealImg(currentUrl) ? 'Replace' : 'Upload', {
+        type: 'button',
+        onclick: () => fileIn.click()
+      }));
+      actions.appendChild(el('button', 'Library', {
+        type: 'button',
+        onclick: () => openPhotoPicker('Select Photo', onSet)
+      }));
+      if (isRealImg(currentUrl) && onClear) {
+        actions.appendChild(el('button', '×', {
+          type: 'button',
+          style: 'flex:0 0 24px;',
+          title: 'Remove photo',
+          onclick: onClear
+        }));
+      }
+
+      box.append(frame, actions, fileIn);
+      return box;
+    }
+
+    // ---------- COLLECTION REORDER HELPER ----------
+    async function moveItem(collection, list, index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= list.length) return;
+      const ids = list.map((x) => x.id);
+      const [moved] = ids.splice(index, 1);
+      ids.splice(target, 0, moved);
+      await api('POST', '/admin/reorder', { collection, ids });
+      await loadAll('Order updated');
+    }
+
+    async function sortCollection(collection, sortBy) {
+      await api('POST', '/admin/reorder', { collection, sortBy });
+      await loadAll('Sorted');
+    }
+
+    // ---------- TAB SWITCHING ----------
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== tabId));
+      });
+    });
+
+    // ---------- AUTH GATE ----------
+    const authGate = document.getElementById('auth-gate');
+    const workspace = document.getElementById('workspace');
+    const authErr = document.getElementById('auth-error');
+
+    function showAuthGate(msg) {
+      workspace.classList.add('hidden');
+      authGate.classList.remove('hidden');
+      authErr.textContent = msg || '';
+      authErr.classList.toggle('hidden', !msg);
+      document.getElementById('auth-gate-input').focus();
+    }
+
+    document.getElementById('key-btn').addEventListener('click', () => {
+      showAuthGate('');
+    });
+
+    document.getElementById('auth-gate-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = document.getElementById('auth-gate-input').value.trim();
+      adminKey = val;
+      if (document.getElementById('auth-remember').checked) {
+        localStorage.setItem(KEY_STORAGE, val);
+        sessionStorage.removeItem(KEY_STORAGE);
+      } else {
+        sessionStorage.setItem(KEY_STORAGE, val);
+        localStorage.removeItem(KEY_STORAGE);
+      }
+      document.getElementById('auth-gate-input').value = '';
+      await loadAll('Unlocked');
+    });
+
+    // ==================== CAFES & MENUS ====================
+    const newCafeForm = document.getElementById('quick-cafe-form');
+    function renderNewCafeFrame() {
+      const frame = document.getElementById('qc-frame');
+      clearNode(frame);
+      if (isRealImg(pendingCafePhoto)) {
+        frame.appendChild(el('img', null, { src: pendingCafePhoto, alt: 'Preview' }));
+      } else {
+        frame.appendChild(el('span', 'Drop photo', { class: 'photo-empty' }));
+      }
+    }
+    wireDropZone(document.getElementById('qc-frame'), async (files) => {
+      const urls = await uploadFiles([files[0]]);
+      if (urls[0]) { pendingCafePhoto = urls[0]; renderNewCafeFrame(); }
+    });
+    document.getElementById('qc-upload-btn').addEventListener('click', () => document.getElementById('qc-file').click());
+    document.getElementById('qc-file').addEventListener('change', async (e) => {
+      const urls = await uploadFiles(e.target.files);
+      e.target.value = '';
+      if (urls[0]) { pendingCafePhoto = urls[0]; renderNewCafeFrame(); }
+    });
+    document.getElementById('qc-lib-btn').addEventListener('click', () => {
+      openPhotoPicker('Select Cafe Photo', (url) => { pendingCafePhoto = url; renderNewCafeFrame(); });
+    });
+    document.getElementById('toggle-new-cafe').addEventListener('click', () => {
+      newCafeForm.classList.toggle('hidden');
+      renderNewCafeFrame();
+    });
+    document.getElementById('qc-cancel').addEventListener('click', () => {
+      newCafeForm.reset();
+      pendingCafePhoto = '';
+      newCafeForm.classList.add('hidden');
+    });
+    newCafeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('POST', '/admin/cafes', {
+          name: document.getElementById('qc-name').value,
+          shortCode: document.getElementById('qc-shortCode').value,
+          zone: document.getElementById('qc-zone').value,
+          openHours: document.getElementById('qc-hours').value,
+          priceTier: document.getElementById('qc-tier').value,
+          tasteScore: Number(document.getElementById('qc-taste').value),
+          hygieneScore: Number(document.getElementById('qc-hygiene').value),
+          valueScore: Number(document.getElementById('qc-value').value),
+          bannerImageUrl: pendingCafePhoto
+        });
+        document.getElementById('qc-cancel').click();
+        await loadAll('Cafe added');
+      } catch (err) { toast(err.message); }
+    });
+
+    document.getElementById('cafe-search').addEventListener('input', renderCafes);
+    document.getElementById('cafes-sort-asc').addEventListener('click', () => sortCollection('cafes', 'name_asc'));
+    document.getElementById('cafes-sort-desc').addEventListener('click', () => sortCollection('cafes', 'name_desc'));
+
+    function renderCafes() {
+      const allCafes = store.cafes || [];
+      document.getElementById('nav-cafes').textContent = String(allCafes.length);
+      const q = document.getElementById('cafe-search').value.trim().toLowerCase();
+      const filtered = q
+        ? allCafes.filter((c) => c.name.toLowerCase().includes(q) || (c.zone || '').toLowerCase().includes(q))
+        : allCafes;
+
+      const container = document.getElementById('cafes-list');
+      clearNode(container);
+      if (filtered.length === 0) {
+        container.appendChild(el('div', 'No cafes.', { class: 'empty' }));
+        return;
+      }
+
+      filtered.forEach((cafe) => {
+        const realIdx = allCafes.findIndex((c) => c.id === cafe.id);
+        const card = el('article', null, { class: 'card' });
+
+        const photoBox = buildPhotoBox(cafe.bannerImageUrl, {
+          onSet: async (url) => {
+            await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/photo`, { bannerImageUrl: url });
+            await loadAll(`Photo updated — ${cafe.name}`);
+          },
+          onClear: async () => {
+            await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/photo`, { bannerImageUrl: '' });
+            await loadAll(`Photo removed — ${cafe.name}`);
+          }
+        });
+
+        const nameIn = el('input', null, { type: 'text', value: cafe.name, style: 'font-weight:700;min-width:200px;' });
+        const headMain = el('div', null, { class: 'card-head-main' });
+
+        const topBar = el('div', null, { class: 'card-title-row' });
+        const leftGrp = el('div', null, { class: 'row' });
+        leftGrp.append(
+          nameIn,
+          el('span', cafe.shortCode || '—', { class: 'pill mono' }),
+          el('span', `${(cafe.menuItems || []).length} items`, { class: 'pill mono' }),
+          el('span', `${cafe.overallRating}/5`, { class: 'pill mono' })
+        );
+
+        const rightGrp = el('div', null, { class: 'row' });
+        rightGrp.append(
+          el('button', 'Save Name', {
+            type: 'button', class: 'btn-sm',
+            onclick: async () => {
+              await api('POST', '/admin/cafes', { id: cafe.id, name: nameIn.value });
+              await loadAll('Saved');
+            }
+          }),
+          el('button', '↑', { type: 'button', class: 'btn-xs', title: 'Move up', disabled: realIdx === 0, onclick: () => moveItem('cafes', allCafes, realIdx, -1) }),
+          el('button', '↓', { type: 'button', class: 'btn-xs', title: 'Move down', disabled: realIdx === allCafes.length - 1, onclick: () => moveItem('cafes', allCafes, realIdx, 1) }),
+          el('button', 'Delete', {
+            type: 'button', class: 'btn-sm btn-dashed',
+            onclick: async () => {
+              if (!confirm(`Delete "${cafe.name}"?`)) return;
+              await api('DELETE', `/admin/cafes/${encodeURIComponent(cafe.id)}`);
+              await loadAll('Cafe deleted');
+            }
+          })
+        );
+        topBar.append(leftGrp, rightGrp);
+
+        // Quick inline meta bar
+        const metaRow = el('div', null, { class: 'row', style: 'color:var(--ink-3);font-size:12px;' });
+        metaRow.append(
+          el('span', cafe.zone || 'H-12'),
+          el('span', '·'),
+          el('span', cafe.openHours || ''),
+          el('span', '·'),
+          el('span', cafe.priceTier || '')
+        );
+
+        headMain.append(topBar, metaRow);
+        const head = el('div', null, { class: 'card-head' });
+        head.append(photoBox, headMain);
+        card.appendChild(head);
+
+        // Collapsible Details (Zone / Hours / Ratings)
+        const detOpen = openDetailCafes.has(cafe.id);
+        const detToggle = el('div', null, {
+          class: 'collapse-bar',
+          onclick: () => {
+            if (openDetailCafes.has(cafe.id)) openDetailCafes.delete(cafe.id);
+            else openDetailCafes.add(cafe.id);
+            renderCafes();
+          }
+        });
+        detToggle.append(el('span', 'Details & Ratings'), el('span', detOpen ? '−' : '+', { class: 'mono' }));
+        card.appendChild(detToggle);
+
+        if (detOpen) {
+          const detBody = el('div', null, { class: 'collapse-body' });
+          const zoneIn = el('input', null, { type: 'text', value: cafe.zone || '' });
+          const hoursIn = el('input', null, { type: 'text', value: cafe.openHours || '' });
+          const tierIn = el('input', null, { type: 'text', value: cafe.priceTier || '' });
+          const tasteIn = el('input', null, { type: 'number', step: '0.1', min: '1', max: '5', value: cafe.tasteScore });
+          const hygIn = el('input', null, { type: 'number', step: '0.1', min: '1', max: '5', value: cafe.hygieneScore });
+          const valIn = el('input', null, { type: 'number', step: '0.1', min: '1', max: '5', value: cafe.valueScore });
+
+          const grid = el('div', null, { class: 'form-grid' });
+          [['Zone', zoneIn], ['Hours', hoursIn], ['Price Tier', tierIn], ['Taste', tasteIn], ['Hygiene', hygIn], ['Value', valIn]].forEach(([lbl, inp]) => {
+            const f = el('div', null, { class: 'field' });
+            f.append(el('label', lbl), inp);
+            grid.appendChild(f);
+          });
+          detBody.append(grid, el('div', null, { class: 'row' }));
+          detBody.lastChild.appendChild(el('button', 'Save Details', {
+            type: 'button', class: 'btn-dark btn-sm',
+            onclick: async () => {
+              await api('POST', '/admin/cafes', {
+                id: cafe.id,
+                zone: zoneIn.value,
+                openHours: hoursIn.value,
+                priceTier: tierIn.value,
+                tasteScore: Number(tasteIn.value),
+                hygieneScore: Number(hygIn.value),
+                valueScore: Number(valIn.value)
+              });
+              await loadAll('Details saved');
+            }
+          }));
+          card.appendChild(detBody);
+        }
+
+        // Collapsible Menu Editor (with Search, Category Filter, Sort, Drag-and-Drop Reorder)
+        const menuOpen = openMenuCafes.has(cafe.id);
+        const menuToggle = el('div', null, {
+          class: 'collapse-bar',
+          onclick: () => {
+            if (openMenuCafes.has(cafe.id)) openMenuCafes.delete(cafe.id);
+            else openMenuCafes.add(cafe.id);
+            renderCafes();
+          }
+        });
+        menuToggle.append(el('span', `Menu (${(cafe.menuItems || []).length})`), el('span', menuOpen ? '−' : '+', { class: 'mono' }));
+        card.appendChild(menuToggle);
+
+        if (menuOpen) {
+          const mBody = el('div', null, { class: 'collapse-body' });
+          const allItems = cafe.menuItems || [];
+          const categories = Array.from(new Set(allItems.map((i) => i.category || 'General')));
+          const curFilter = cafeMenuFilter.get(cafe.id) || { q: '', cat: '' };
+
+          // Menu controls: search, category filter, persistent sort buttons
+          const mControls = el('div', null, { class: 'toolbar', style: 'margin-bottom:0;' });
+          const leftC = el('div', null, { class: 'toolbar-group' });
+          const mSearch = el('input', null, { type: 'search', value: curFilter.q, placeholder: 'Filter dishes…', style: 'width:180px;' });
+          const catSel = el('select');
+          catSel.appendChild(el('option', 'All Categories', { value: '' }));
+          categories.forEach((c) => {
+            const o = el('option', c, { value: c });
+            if (c === curFilter.cat) o.selected = true;
+            catSel.appendChild(o);
+          });
+          mSearch.addEventListener('input', () => {
+            cafeMenuFilter.set(cafe.id, { q: mSearch.value, cat: catSel.value });
+            renderCafes();
+          });
+          catSel.addEventListener('change', () => {
+            cafeMenuFilter.set(cafe.id, { q: mSearch.value, cat: catSel.value });
+            renderCafes();
+          });
+          leftC.append(mSearch, catSel);
+
+          const rightC = el('div', null, { class: 'toolbar-group' });
+          const sortMenu = async (sortBy) => {
+            await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/reorder`, { sortBy });
+            await loadAll('Menu sorted');
+          };
+          rightC.append(
+            el('button', 'Sort: Category', { type: 'button', class: 'btn-xs', onclick: () => sortMenu('category') }),
+            el('button', 'A–Z', { type: 'button', class: 'btn-xs', onclick: () => sortMenu('name_asc') }),
+            el('button', 'PKR ↑', { type: 'button', class: 'btn-xs', onclick: () => sortMenu('price_asc') }),
+            el('button', 'PKR ↓', { type: 'button', class: 'btn-xs', onclick: () => sortMenu('price_desc') })
+          );
+          mControls.append(leftC, rightC);
+          mBody.appendChild(mControls);
+
+          // Filtered list
+          const visibleItems = allItems.filter((item) => {
+            if (curFilter.cat && item.category !== curFilter.cat) return false;
+            if (curFilter.q) {
+              const s = curFilter.q.trim().toLowerCase();
+              return item.itemName.toLowerCase().includes(s) || item.category.toLowerCase().includes(s);
+            }
+            return true;
+          });
+
+          const canReorder = !curFilter.q && !curFilter.cat;
+          let draggedItemId = null;
+
+          const wrap = el('div', null, { class: 'table-wrap' });
+          const tbl = el('table');
+          const thead = el('tr');
+          ['', 'Category', 'Item', 'PKR', 'Avail', ''].forEach((h) => thead.appendChild(el('th', h)));
+          tbl.appendChild(thead);
+
+          visibleItems.forEach((item) => {
+            const idx = allItems.findIndex((x) => x.id === item.id);
+            const tr = el('tr', null, { class: 'menu-row' });
+
+            if (canReorder) {
+              tr.draggable = true;
+              tr.addEventListener('dragstart', () => { draggedItemId = item.id; tr.style.opacity = '0.45'; });
+              tr.addEventListener('dragend', () => { tr.style.opacity = '1'; document.querySelectorAll('.menu-row').forEach((r) => r.classList.remove('drag-over')); });
+              tr.addEventListener('dragover', (e) => { e.preventDefault(); tr.classList.add('drag-over'); });
+              tr.addEventListener('dragleave', () => tr.classList.remove('drag-over'));
+              tr.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                tr.classList.remove('drag-over');
+                if (!draggedItemId || draggedItemId === item.id) return;
+                const ids = allItems.map((x) => x.id);
+                const from = ids.indexOf(draggedItemId);
+                const to = ids.indexOf(item.id);
+                if (from < 0 || to < 0) return;
+                ids.splice(from, 1);
+                ids.splice(to, 0, draggedItemId);
+                await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/reorder`, { itemIds: ids });
+                await loadAll('Reordered');
+              });
+            }
+
+            const tdDrag = el('td', null, { style: 'width:58px;white-space:nowrap;' });
+            if (canReorder) {
+              tdDrag.append(
+                el('span', '⋮⋮', { class: 'drag-handle', title: 'Drag to reorder' }),
+                el('button', '↑', {
+                  type: 'button', class: 'btn-xs btn-ghost', disabled: idx === 0,
+                  onclick: async () => {
+                    const ids = allItems.map((x) => x.id);
+                    [ids[idx - 1], ids[idx]] = [ids[idx], ids[idx - 1]];
+                    await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/reorder`, { itemIds: ids });
+                    await loadAll();
+                  }
+                }),
+                el('button', '↓', {
+                  type: 'button', class: 'btn-xs btn-ghost', disabled: idx === allItems.length - 1,
+                  onclick: async () => {
+                    const ids = allItems.map((x) => x.id);
+                    [ids[idx + 1], ids[idx]] = [ids[idx], ids[idx + 1]];
+                    await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/reorder`, { itemIds: ids });
+                    await loadAll();
+                  }
+                })
+              );
+            }
+
+            const cIn = el('input', null, { type: 'text', value: item.category });
+            const nIn = el('input', null, { type: 'text', value: item.itemName });
+            const pIn = el('input', null, { type: 'number', value: item.pricePkr, min: '1', class: 'mono', style: 'width:82px;' });
+            const aIn = el('input', null, { type: 'checkbox' });
+            aIn.checked = item.isAvailable !== false;
+
+            const saveItem = async () => {
+              await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu`, {
+                id: item.id,
+                category: cIn.value,
+                itemName: nIn.value,
+                pricePkr: Number(pIn.value),
+                isAvailable: aIn.checked
+              });
+              await loadAll(`Saved ${nIn.value}`);
+            };
+            [cIn, nIn, pIn].forEach((inp) => inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') saveItem(); }));
+
+            const tdC = el('td', null, { style: 'width:150px;' }); tdC.appendChild(cIn);
+            const tdN = el('td'); tdN.appendChild(nIn);
+            const tdP = el('td', null, { style: 'width:94px;' }); tdP.appendChild(pIn);
+            const tdA = el('td', null, { style: 'width:46px;text-align:center;' }); tdA.appendChild(aIn);
+            const tdAct = el('td', null, { style: 'width:105px;white-space:nowrap;' });
+            tdAct.append(
+              el('button', 'Save', { type: 'button', class: 'btn-xs', onclick: saveItem }),
+              ' ',
+              el('button', '×', {
+                type: 'button', class: 'btn-xs btn-ghost', title: 'Delete',
+                onclick: async () => {
+                  await api('DELETE', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/${encodeURIComponent(item.id)}`);
+                  await loadAll('Deleted');
+                }
+              })
+            );
+            tr.append(tdDrag, tdC, tdN, tdP, tdA, tdAct);
+            tbl.appendChild(tr);
+          });
+
+          if (visibleItems.length === 0) {
+            const tr = el('tr');
+            const td = el('td', 'No matching items.', { colspan: '6', style: 'text-align:center;color:var(--ink-3);padding:16px;' });
+            tr.appendChild(td);
+            tbl.appendChild(tr);
+          }
+
+          wrap.appendChild(tbl);
+          mBody.appendChild(wrap);
+
+          // Quick Add Row
+          const addForm = el('form', null, { class: 'row' });
+          const addCat = el('input', null, { type: 'text', value: curFilter.cat || categories[0] || 'Menu', placeholder: 'Category', style: 'width:140px;' });
+          const addName = el('input', null, { type: 'text', placeholder: 'Dish name', style: 'flex:1;min-width:160px;', required: true });
+          const addPrice = el('input', null, { type: 'number', placeholder: 'PKR', min: '1', class: 'mono', style: 'width:90px;', required: true });
+          addForm.append(addCat, addName, addPrice, el('button', '+ Add', { type: 'submit', class: 'btn-dark btn-sm' }));
+          addForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu`, {
+              category: addCat.value,
+              itemName: addName.value,
+              pricePkr: Number(addPrice.value),
+              isAvailable: true
+            });
+            await loadAll(`Added ${addName.value}`);
+          });
+          mBody.appendChild(addForm);
+
+          // Bulk Paste
+          const bulkDetails = el('details');
+          bulkDetails.appendChild(el('summary', 'Bulk Paste', { style: 'cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-2);' }));
+          const bulkCat = el('input', null, { type: 'text', value: curFilter.cat || 'Menu', placeholder: 'Default Category', style: 'width:180px;margin:8px 0;' });
+          const bulkArea = el('textarea', '', { rows: '4', placeholder: '[Category]\nItem Name - 350' });
+          const bulkBtn = el('button', 'Import Lines', {
+            type: 'button', class: 'btn-sm btn-dark', style: 'margin-top:8px;',
+            onclick: async () => {
+              const res = await api('POST', `/admin/cafes/${encodeURIComponent(cafe.id)}/menu/bulk`, {
+                category: bulkCat.value,
+                text: bulkArea.value
+              });
+              bulkArea.value = '';
+              await loadAll(`Added ${res.added} items`);
+            }
+          });
+          bulkDetails.append(bulkCat, bulkArea, bulkBtn);
+          mBody.appendChild(bulkDetails);
+
+          card.appendChild(mBody);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== SPOTS (MARCAS) ====================
+    const presetSelect = document.getElementById('qm-preset');
+    H12_PRESETS.forEach((p, idx) => presetSelect.appendChild(el('option', p.label, { value: String(idx) })));
+    presetSelect.addEventListener('change', () => {
+      const p = H12_PRESETS[Number(presetSelect.value)];
+      if (p) { document.getElementById('qm-lat').value = p.lat; document.getElementById('qm-lng').value = p.lng; }
+    });
+    document.getElementById('qm-coords-paste').addEventListener('input', (e) => {
+      const m = String(e.target.value || '').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);
+      if (m) { document.getElementById('qm-lat').value = Number(m[1]); document.getElementById('qm-lng').value = Number(m[2]); }
+    });
+
+    const newMarcaForm = document.getElementById('quick-marca-form');
+    function renderNewMarcaStrip() {
+      const strip = document.getElementById('qm-strip');
+      clearNode(strip);
+      if (pendingMarcaPhotos.length === 0) {
+        strip.appendChild(el('span', 'No photos selected', { class: 'photo-empty' }));
+        return;
+      }
+      pendingMarcaPhotos.forEach((url, idx) => {
+        const tile = el('div', null, { class: 'photo-tile', style: 'position:relative;' });
+        if (idx === 0) tile.appendChild(el('span', 'Cover', { class: 'cover-tag' }));
+        tile.appendChild(el('img', null, { src: url, class: 'photo-tile-img', onclick: () => openLightbox(url) }));
+        const bar = el('div', null, { class: 'photo-tile-bar' });
+        bar.append(
+          el('button', '←', { type: 'button', class: 'btn-xs btn-ghost', disabled: idx === 0, onclick: () => { [pendingMarcaPhotos[idx - 1], pendingMarcaPhotos[idx]] = [pendingMarcaPhotos[idx], pendingMarcaPhotos[idx - 1]]; renderNewMarcaStrip(); } }),
+          el('button', '→', { type: 'button', class: 'btn-xs btn-ghost', disabled: idx === pendingMarcaPhotos.length - 1, onclick: () => { [pendingMarcaPhotos[idx + 1], pendingMarcaPhotos[idx]] = [pendingMarcaPhotos[idx], pendingMarcaPhotos[idx + 1]]; renderNewMarcaStrip(); } }),
+          el('button', '×', { type: 'button', class: 'btn-xs btn-ghost', onclick: () => { pendingMarcaPhotos.splice(idx, 1); renderNewMarcaStrip(); } })
+        );
+        tile.appendChild(bar);
+        strip.appendChild(tile);
+      });
+    }
+    wireDropZone(document.getElementById('qm-strip'), async (files) => {
+      const urls = await uploadFiles(files);
+      pendingMarcaPhotos.push(...urls);
+      renderNewMarcaStrip();
+    });
+    document.getElementById('qm-upload-btn').addEventListener('click', () => document.getElementById('qm-files').click());
+    document.getElementById('qm-files').addEventListener('change', async (e) => {
+      const urls = await uploadFiles(e.target.files);
+      e.target.value = '';
+      pendingMarcaPhotos.push(...urls);
+      renderNewMarcaStrip();
+    });
+    document.getElementById('qm-lib-btn').addEventListener('click', () => {
+      openPhotoPicker('Add Spot Photo', (url) => { pendingMarcaPhotos.push(url); renderNewMarcaStrip(); });
+    });
+    document.getElementById('toggle-new-marca').addEventListener('click', () => {
+      newMarcaForm.classList.toggle('hidden');
+      renderNewMarcaStrip();
+    });
+    document.getElementById('qm-cancel').addEventListener('click', () => {
+      newMarcaForm.reset();
+      pendingMarcaPhotos = [];
+      newMarcaForm.classList.add('hidden');
+    });
+    newMarcaForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await api('POST', '/admin/marcas', {
+        name: document.getElementById('qm-name').value,
+        zone: document.getElementById('qm-zone').value,
+        summary: document.getElementById('qm-summary').value,
+        latitude: Number(document.getElementById('qm-lat').value),
+        longitude: Number(document.getElementById('qm-lng').value),
+        bestTimeToVisit: document.getElementById('qm-time').value,
+        photoUrls: pendingMarcaPhotos
+      });
+      document.getElementById('qm-cancel').click();
+      await loadAll('Spot added');
+    });
+
+    document.getElementById('marca-search').addEventListener('input', renderMarcas);
+    document.getElementById('marcas-sort-asc').addEventListener('click', () => sortCollection('marcas', 'name_asc'));
+    document.getElementById('marcas-sort-desc').addEventListener('click', () => sortCollection('marcas', 'name_desc'));
+
+    function renderMarcas() {
+      const all = store.marcas || [];
+      document.getElementById('nav-marcas').textContent = String(all.length);
+      const q = document.getElementById('marca-search').value.trim().toLowerCase();
+      const filtered = q ? all.filter((m) => m.name.toLowerCase().includes(q)) : all;
+
+      const container = document.getElementById('marcas-list');
+      clearNode(container);
+      if (filtered.length === 0) {
+        container.appendChild(el('div', 'No spots.', { class: 'empty' }));
+        return;
+      }
+
+      filtered.forEach((spot) => {
+        const idx = all.findIndex((m) => m.id === spot.id);
+        const card = el('article', null, { class: 'card stack', style: 'gap:12px;' });
+
+        const top = el('div', null, { class: 'card-title-row' });
+        top.append(
+          el('h3', spot.name, { class: 'card-title' }),
+          el('div', null, { class: 'row' })
+        );
+        top.lastChild.append(
+          el('span', spot.zone, { class: 'pill' }),
+          el('button', '↑', { type: 'button', class: 'btn-xs', disabled: idx === 0, onclick: () => moveItem('marcas', all, idx, -1) }),
+          el('button', '↓', { type: 'button', class: 'btn-xs', disabled: idx === all.length - 1, onclick: () => moveItem('marcas', all, idx, 1) }),
+          el('button', 'Delete', {
+            type: 'button', class: 'btn-sm btn-dashed',
+            onclick: async () => {
+              if (!confirm(`Delete "${spot.name}"?`)) return;
+              await api('DELETE', `/admin/marcas/${encodeURIComponent(spot.id)}`);
+              await loadAll('Spot deleted');
+            }
+          })
+        );
+        card.appendChild(top);
+
+        // Sortable Photo Strip
+        const realPhotos = (spot.photoUrls || []).filter(isRealImg);
+        const strip = el('div', null, { class: 'photo-strip' });
+        const saveOrder = async (nextUrls) => {
+          await api('POST', `/admin/marcas/${encodeURIComponent(spot.id)}/photos/reorder`, { photoUrls: nextUrls });
+          await loadAll('Photos updated');
+        };
+
+        realPhotos.forEach((url, pIdx) => {
+          const tile = el('div', null, { class: 'photo-tile', style: 'position:relative;' });
+          if (pIdx === 0) tile.appendChild(el('span', 'Cover', { class: 'cover-tag' }));
+          tile.appendChild(el('img', null, { src: url, class: 'photo-tile-img', onclick: () => openLightbox(url) }));
+          const bar = el('div', null, { class: 'photo-tile-bar' });
+          bar.append(
+            el('button', '←', { type: 'button', class: 'btn-xs btn-ghost', disabled: pIdx === 0, onclick: () => { const cp = [...realPhotos]; [cp[pIdx - 1], cp[pIdx]] = [cp[pIdx], cp[pIdx - 1]]; saveOrder(cp); } }),
+            el('button', '→', { type: 'button', class: 'btn-xs btn-ghost', disabled: pIdx === realPhotos.length - 1, onclick: () => { const cp = [...realPhotos]; [cp[pIdx + 1], cp[pIdx]] = [cp[pIdx], cp[pIdx + 1]]; saveOrder(cp); } }),
+            el('button', 'Swap', {
+              type: 'button', class: 'btn-xs btn-ghost', title: 'Replace from Library',
+              onclick: () => openPhotoPicker('Replace Photo', (newUrl) => { const cp = [...realPhotos]; cp[pIdx] = newUrl; saveOrder(cp); })
+            }),
+            el('button', '×', {
+              type: 'button', class: 'btn-xs btn-ghost',
+              onclick: async () => {
+                await api('DELETE', `/admin/marcas/${encodeURIComponent(spot.id)}/photos`, { url });
+                await loadAll('Photo removed');
+              }
+            })
+          );
+          tile.appendChild(bar);
+          strip.appendChild(tile);
+        });
+
+        const addIn = el('input', null, { type: 'file', accept: '.jpg,.jpeg,.png,.webp', multiple: true, class: 'hidden' });
+        addIn.addEventListener('change', async () => {
+          const urls = await uploadFiles(addIn.files);
+          addIn.value = '';
+          if (urls.length > 0) {
+            await api('POST', `/admin/marcas/${encodeURIComponent(spot.id)}/photos`, { photoUrls: urls });
+            await loadAll('Photos added');
+          }
+        });
+        wireDropZone(strip, async (files) => {
+          const urls = await uploadFiles(files);
+          if (urls.length > 0) {
+            await api('POST', `/admin/marcas/${encodeURIComponent(spot.id)}/photos`, { photoUrls: urls });
+            await loadAll('Photos added');
+          }
+        });
+
+        const addTile = el('div', null, { class: 'stack', style: 'gap:6px;justify-content:center;' });
+        addTile.append(
+          el('button', '+ Upload', { type: 'button', class: 'btn-sm', onclick: () => addIn.click() }),
+          el('button', 'Library', {
+            type: 'button', class: 'btn-sm',
+            onclick: () => openPhotoPicker('Add Spot Photo', async (url) => {
+              await api('POST', `/admin/marcas/${encodeURIComponent(spot.id)}/photos`, { photoUrls: [url] });
+              await loadAll('Photo added');
+            })
+          }),
+          addIn
+        );
+        strip.appendChild(addTile);
+        card.appendChild(strip);
+
+        // Inline Fields
+        const nameIn = el('input', null, { type: 'text', value: spot.name });
+        const zoneSel = el('select');
+        ['Academic Core', 'Nature & Scenic', 'Student Hubs'].forEach((z) => {
+          const o = el('option', z, { value: z });
+          if (z === spot.zone) o.selected = true;
+          zoneSel.appendChild(o);
+        });
+        const sumIn = el('input', null, { type: 'text', value: spot.summary || '' });
+        const timeIn = el('input', null, { type: 'text', value: spot.bestTimeToVisit || '' });
+        const grid = el('div', null, { class: 'form-grid' });
+        [['Name', nameIn], ['Zone', zoneSel], ['Caption', sumIn], ['Best Time', timeIn]].forEach(([l, i]) => {
+          const f = el('div', null, { class: 'field' });
+          f.append(el('label', l), i);
+          grid.appendChild(f);
+        });
+        card.appendChild(grid);
+        card.appendChild(el('div', null, { class: 'row' }));
+        card.lastChild.appendChild(el('button', 'Save', {
+          type: 'button', class: 'btn-dark btn-sm',
+          onclick: async () => {
+            await api('POST', '/admin/marcas', {
+              id: spot.id,
+              name: nameIn.value,
+              zone: zoneSel.value,
+              summary: sumIn.value,
+              bestTimeToVisit: timeIn.value
+            });
+            await loadAll('Spot saved');
+          }
+        }));
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== DEPARTMENTS ====================
+    const newDeptForm = document.getElementById('quick-dept-form');
+    function renderNewDeptFrame() {
+      const f = document.getElementById('qd-frame');
+      clearNode(f);
+      if (isRealImg(pendingDeptPhoto)) f.appendChild(el('img', null, { src: pendingDeptPhoto, alt: 'Preview' }));
+      else f.appendChild(el('span', 'Drop photo', { class: 'photo-empty' }));
+    }
+    wireDropZone(document.getElementById('qd-frame'), async (files) => {
+      const urls = await uploadFiles([files[0]]);
+      if (urls[0]) { pendingDeptPhoto = urls[0]; renderNewDeptFrame(); }
+    });
+    document.getElementById('qd-upload-btn').addEventListener('click', () => document.getElementById('qd-file').click());
+    document.getElementById('qd-file').addEventListener('change', async (e) => {
+      const urls = await uploadFiles(e.target.files);
+      e.target.value = '';
+      if (urls[0]) { pendingDeptPhoto = urls[0]; renderNewDeptFrame(); }
+    });
+    document.getElementById('qd-lib-btn').addEventListener('click', () => {
+      openPhotoPicker('Department Photo', (url) => { pendingDeptPhoto = url; renderNewDeptFrame(); });
+    });
+    document.getElementById('toggle-new-dept').addEventListener('click', () => {
+      newDeptForm.classList.toggle('hidden');
+      renderNewDeptFrame();
+    });
+    document.getElementById('qd-cancel').addEventListener('click', () => {
+      newDeptForm.reset();
+      pendingDeptPhoto = '';
+      newDeptForm.classList.add('hidden');
+    });
+    newDeptForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('qd-code').value.trim().toUpperCase();
+      const stats = [
+        { value: document.getElementById('qd-s1v').value.trim() || 'NUST', label: document.getElementById('qd-s1l').value.trim() || 'H-12' },
+        { value: document.getElementById('qd-s2v').value.trim() || code, label: document.getElementById('qd-s2l').value.trim() || 'School' },
+        { value: document.getElementById('qd-s3v').value.trim() || 'Islamabad', label: document.getElementById('qd-s3l').value.trim() || 'Campus' }
+      ];
+      const secBody = document.getElementById('qd-sec-body').value.trim();
+      await api('POST', '/admin/departments', {
+        shortCode: code,
+        name: document.getElementById('qd-name').value.trim(),
+        heroBadge: document.getElementById('qd-badge').value.trim(),
+        bannerImageUrl: pendingDeptPhoto,
+        stats,
+        storyTitle: document.getElementById('qd-story-title').value.trim(),
+        storySubtitle: document.getElementById('qd-story-sub').value.trim(),
+        sections: secBody ? [{ heading: document.getElementById('qd-sec-head').value.trim() || code, body: secBody }] : undefined
+      });
+      document.getElementById('qd-cancel').click();
+      await loadAll('Department added');
+    });
+    document.getElementById('depts-sort-asc').addEventListener('click', () => sortCollection('departments', 'name_asc'));
+
+    function renderDepartments() {
+      const list = store.departments || [];
+      document.getElementById('nav-depts').textContent = String(list.length);
+      const container = document.getElementById('depts-list');
+      clearNode(container);
+
+      list.forEach((dept, idx) => {
+        const card = el('article', null, { class: 'card stack', style: 'gap:12px;' });
+        const photoBox = buildPhotoBox(dept.bannerImageUrl, {
+          onSet: async (url) => {
+            await api('POST', `/admin/departments/${encodeURIComponent(dept.id)}/photo`, { bannerImageUrl: url });
+            await loadAll('Photo updated');
+          },
+          onClear: async () => {
+            await api('POST', `/admin/departments/${encodeURIComponent(dept.id)}/photo`, { bannerImageUrl: '' });
+            await loadAll('Photo removed');
+          }
+        });
+
+        const codeIn = el('input', null, { type: 'text', value: dept.shortCode || '' });
+        const nameIn = el('input', null, { type: 'text', value: dept.name || '' });
+        const badgeIn = el('input', null, { type: 'text', value: dept.heroBadge || '' });
+        const storyTitleIn = el('input', null, { type: 'text', value: dept.storyTitle || '' });
+        const storySubIn = el('input', null, { type: 'text', value: dept.storySubtitle || '' });
+
+        const main = el('div', null, { class: 'card-head-main' });
+        const top = el('div', null, { class: 'card-title-row' });
+        top.append(el('h3', `${dept.shortCode} — ${dept.name}`, { class: 'card-title' }), el('div', null, { class: 'row' }));
+        top.lastChild.append(
+          el('button', '↑', { type: 'button', class: 'btn-xs', disabled: idx === 0, onclick: () => moveItem('departments', list, idx, -1) }),
+          el('button', '↓', { type: 'button', class: 'btn-xs', disabled: idx === list.length - 1, onclick: () => moveItem('departments', list, idx, 1) }),
+          el('button', 'Delete', {
+            type: 'button', class: 'btn-sm btn-dashed',
+            onclick: async () => {
+              if (!confirm(`Delete "${dept.shortCode}"?`)) return;
+              await api('DELETE', `/admin/departments/${encodeURIComponent(dept.id)}`);
+              await loadAll('Deleted');
+            }
+          })
+        );
+        const grid = el('div', null, { class: 'form-grid' });
+        [['Code', codeIn], ['Name', nameIn], ['Badge', badgeIn], ['Story Heading', storyTitleIn], ['Subtitle', storySubIn]].forEach(([l, i]) => {
+          const f = el('div', null, { class: 'field' });
+          f.append(el('label', l), i);
+          grid.appendChild(f);
+        });
+        main.append(top, grid);
+
+        const head = el('div', null, { class: 'card-head' });
+        head.append(photoBox, main);
+        card.appendChild(head);
+
+        const secWrap = el('div', null, { class: 'stack', style: 'gap:8px;' });
+        const secRows = [];
+        function addSec(hVal, bVal) {
+          const rowBox = el('div', null, { style: 'padding:10px;background:var(--subtle);border:1px solid var(--border);border-radius:7px;' });
+          const hIn = el('input', null, { type: 'text', value: hVal, placeholder: 'Heading', style: 'flex:1;' });
+          const bIn = el('textarea', bVal, { rows: '2', placeholder: 'Body', style: 'margin-top:6px;' });
+          const entry = { hIn, bIn, rowBox };
+          secRows.push(entry);
+          const bar = el('div', null, { class: 'row' });
+          bar.append(hIn, el('button', '×', {
+            type: 'button', class: 'btn-xs',
+            onclick: () => { const i = secRows.indexOf(entry); if (i >= 0) secRows.splice(i, 1); rowBox.remove(); }
+          }));
+          rowBox.append(bar, bIn);
+          secWrap.appendChild(rowBox);
+        }
+        (dept.sections || []).forEach((s) => addSec(s.heading || '', s.body || ''));
+        card.appendChild(secWrap);
+
+        const foot = el('div', null, { class: 'row' });
+        foot.append(
+          el('button', '+ Paragraph', { type: 'button', class: 'btn-sm', onclick: () => addSec('', '') }),
+          el('button', 'Save', {
+            type: 'button', class: 'btn-dark btn-sm',
+            onclick: async () => {
+              await api('POST', '/admin/departments', {
+                id: dept.id,
+                shortCode: codeIn.value.trim(),
+                name: nameIn.value.trim(),
+                heroBadge: badgeIn.value.trim(),
+                storyTitle: storyTitleIn.value.trim(),
+                storySubtitle: storySubIn.value.trim(),
+                sections: secRows.map((r) => ({ heading: r.hIn.value.trim(), body: r.bIn.value.trim() })).filter((s) => s.heading || s.body)
+              });
+              await loadAll('Department saved');
+            }
+          })
+        );
+        card.appendChild(foot);
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== CLUBS ====================
+    const newClubForm = document.getElementById('quick-club-form');
+    document.getElementById('toggle-new-club').addEventListener('click', () => newClubForm.classList.toggle('hidden'));
+    document.getElementById('qcl-cancel').addEventListener('click', () => { newClubForm.reset(); newClubForm.classList.add('hidden'); });
+    newClubForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await api('POST', '/admin/clubs', {
+        name: document.getElementById('qcl-name').value,
+        acronym: document.getElementById('qcl-acronym').value,
+        category: document.getElementById('qcl-category').value
+      });
+      document.getElementById('qcl-cancel').click();
+      await loadAll('Club added');
+    });
+    document.getElementById('clubs-sort-asc').addEventListener('click', () => sortCollection('clubs', 'name_asc'));
+
+    function renderClubs() {
+      const list = store.clubs || [];
+      document.getElementById('nav-clubs').textContent = String(list.length);
+      const container = document.getElementById('clubs-list');
+      clearNode(container);
+      if (list.length === 0) {
+        container.appendChild(el('div', 'No clubs.', { class: 'empty' }));
+        return;
+      }
+
+      list.forEach((club, idx) => {
+        const card = el('article', null, { class: 'card stack', style: 'gap:10px;' });
+        const top = el('div', null, { class: 'card-title-row' });
+        const l = el('div', null, { class: 'row' });
+        l.append(el('span', club.acronym, { class: 'pill pill-dark mono' }), el('h3', club.name, { class: 'card-title' }), el('span', club.category, { class: 'pill' }));
+        const r = el('div', null, { class: 'row' });
+        r.append(
+          el('button', '↑', { type: 'button', class: 'btn-xs', disabled: idx === 0, onclick: () => moveItem('clubs', list, idx, -1) }),
+          el('button', '↓', { type: 'button', class: 'btn-xs', disabled: idx === list.length - 1, onclick: () => moveItem('clubs', list, idx, 1) }),
+          el('button', 'Delete', {
+            type: 'button', class: 'btn-sm btn-dashed',
+            onclick: async () => {
+              if (!confirm(`Delete "${club.name}"?`)) return;
+              await api('DELETE', `/admin/clubs/${encodeURIComponent(club.id)}`);
+              await loadAll('Deleted');
+            }
+          })
+        );
+        top.append(l, r);
+        card.appendChild(top);
+
+        (club.announcements || []).forEach((ann) => {
+          const rowEl = el('div', null, { class: 'row', style: 'justify-content:space-between;padding:8px 10px;background:var(--subtle);border:1px solid var(--border);border-radius:6px;' });
+          const txt = el('div');
+          txt.append(el('strong', ann.title), ' — ', ann.body);
+          rowEl.append(txt, el('button', '×', {
+            type: 'button', class: 'btn-xs btn-ghost',
+            onclick: async () => {
+              await api('DELETE', `/admin/clubs/${encodeURIComponent(club.id)}/announcements/${encodeURIComponent(ann.id)}`);
+              await loadAll('Removed');
+            }
+          }));
+          card.appendChild(rowEl);
+        });
+
+        const form = el('form', null, { class: 'row' });
+        const tIn = el('input', null, { type: 'text', placeholder: 'Notice title', style: 'width:200px;', required: true });
+        const bIn = el('input', null, { type: 'text', placeholder: 'Details', style: 'flex:1;min-width:180px;', required: true });
+        form.append(tIn, bIn, el('button', 'Post', { type: 'submit', class: 'btn-sm btn-dark' }));
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await api('POST', `/admin/clubs/${encodeURIComponent(club.id)}/announcements`, { title: tIn.value, body: bIn.value });
+          await loadAll('Posted');
+        });
+        card.appendChild(form);
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== SHUTTLES ====================
+    document.getElementById('admin-key-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const raw = document.getElementById('admin-key-input').value.trim();
+        await api('POST', '/admin/auth/set-key', { adminKey: raw });
+        document.getElementById('admin-key-input').value = '';
+        await loadAll('Admin key saved');
+      } catch (err) { toast(err.message); }
+    });
+    document.getElementById('refresh-shuttle-btn').addEventListener('click', () => loadAll('Refreshed'));
+    document.getElementById('reset-model-btn').addEventListener('click', async () => {
+      if (!confirm('Reset shuttle seat model weights and samples?')) return;
+      await api('POST', '/admin/shuttles/reset-model');
+      await loadAll('Model reset');
+    });
+
+    function renderShuttleAi() {
+      const ks = store.adminKeyStatus;
+      document.getElementById('admin-key-status').textContent = ks && ks.configured
+        ? `Key: ${ks.source}`
+        : 'Key: unset';
+
+      const live = store.shuttleLive || {};
+      const model = store.shuttleModel || {};
+      const metrics = document.getElementById('shuttle-metrics');
+      clearNode(metrics);
+      [
+        ['Feed', (live.feedMode || '—').toUpperCase()],
+        ['Busyness', `${Math.round((live.timeOfDayBusyness || 0) * 100)}%`],
+        ['Stage', model.stage || 'Prior'],
+        ['Samples', String(model.sampleCount || 0)],
+        ['Accuracy', model.trainAccuracy != null ? `${model.trainAccuracy}%` : '—'],
+        ['Terminal Load', `${model.terminalBaselineLoad ?? 4.5}/13`]
+      ].forEach(([lbl, val]) => {
+        const m = el('div', null, { class: 'metric' });
+        m.append(el('div', val, { class: 'metric-val' }), el('div', lbl, { class: 'metric-lbl' }));
+        metrics.appendChild(m);
+      });
+
+      const predsBox = document.getElementById('shuttle-preds-list');
+      clearNode(predsBox);
+      const preds = live.predictions || [];
+      if (preds.length === 0) {
+        predsBox.appendChild(el('div', 'No live shuttles.', { class: 'empty' }));
+      } else {
+        const wrap = el('div', null, { class: 'table-wrap' });
+        const tbl = el('table');
+        const head = el('tr');
+        ['Shuttle', 'State', 'Seat', 'Prob', 'Free', 'Stop', 'Label'].forEach((h) => head.appendChild(el('th', h)));
+        tbl.appendChild(head);
+        preds.forEach((p) => {
+          const tr = el('tr');
+          tr.append(
+            el('td', `${p.name} (${p.shuttleId})`),
+            el('td', p.isActive ? 'Active' : 'Stopped'),
+            el('td', p.availabilityLabel, { class: 'mono' }),
+            el('td', `${Math.round(p.pSeatAvailable * 100)}%`, { class: 'mono' }),
+            el('td', `${p.estimatedFreeSeats}/${p.seatCapacity}`, { class: 'mono' }),
+            el('td', `${p.currentOrNextStop} · ${Math.round(p.stopTemperature * 100)}%`)
+          );
+          const tdFb = el('td', null, { style: 'white-space:nowrap;' });
+          [['PLENTY', 'Plenty'], ['HALF', 'Half'], ['FEW', '1–2'], ['FULL', 'Full']].forEach(([code, lbl]) => {
+            tdFb.appendChild(el('button', lbl, {
+              type: 'button', class: 'btn-xs',
+              onclick: async () => {
+                await api('POST', '/api/shuttles/feedback', { shuttleId: p.shuttleId, busNumber: p.busNumber, occupancyLevel: code });
+                await loadAll(`${p.name}: ${lbl}`);
+              }
+            }));
+            tdFb.append(' ');
+          });
+          tr.appendChild(tdFb);
+          tbl.appendChild(tr);
+        });
+        wrap.appendChild(tbl);
+        predsBox.appendChild(wrap);
+      }
+
+      const stopsBox = document.getElementById('shuttle-stops-list');
+      clearNode(stopsBox);
+      const stops = live.stops || [];
+      if (stops.length === 0) {
+        stopsBox.appendChild(el('div', 'No stops yet.', { class: 'empty' }));
+      } else {
+        const wrap = el('div', null, { class: 'table-wrap' });
+        const tbl = el('table');
+        const head = el('tr');
+        ['Stop', 'Terminal', 'Temp', 'State', 'Visits'].forEach((h) => head.appendChild(el('th', h)));
+        tbl.appendChild(head);
+        stops.forEach((s) => {
+          const tr = el('tr');
+          tr.append(
+            el('td', s.name),
+            el('td', s.isTerminal ? 'Yes' : '—'),
+            el('td', `${Math.round(s.temperature * 100)}%`, { class: 'mono' }),
+            el('td', s.heatLabel),
+            el('td', String(s.visitCount), { class: 'mono' })
+          );
+          tbl.appendChild(tr);
+        });
+        wrap.appendChild(tbl);
+        stopsBox.appendChild(wrap);
+      }
+
+      const samplesBox = document.getElementById('shuttle-samples-list');
+      clearNode(samplesBox);
+      const recent = model.recentSamples || [];
+      if (recent.length === 0) {
+        samplesBox.appendChild(el('div', 'No labels recorded.', { class: 'empty' }));
+      } else {
+        const wrap = el('div', null, { class: 'table-wrap' });
+        const tbl = el('table');
+        const head = el('tr');
+        ['Time', 'Shuttle', 'Stop', 'Level'].forEach((h) => head.appendChild(el('th', h)));
+        tbl.appendChild(head);
+        recent.forEach((s) => {
+          const tr = el('tr');
+          tr.append(
+            el('td', new Date(s.timestamp).toLocaleTimeString(), { class: 'mono' }),
+            el('td', s.busNumber || s.shuttleId),
+            el('td', s.stopName),
+            el('td', s.occupancyLevel, { class: 'mono' })
+          );
+          tbl.appendChild(tr);
+        });
+        wrap.appendChild(tbl);
+        samplesBox.appendChild(wrap);
+      }
+    }
+
+    // ==================== PHOTOS LIBRARY TAB ====================
+    const libDrop = document.getElementById('lib-dropzone');
+    const libInput = document.getElementById('lib-upload-input');
+    libDrop.addEventListener('click', () => libInput.click());
+    libInput.addEventListener('change', async () => {
+      try {
+        const urls = await uploadFiles(libInput.files);
+        libInput.value = '';
+        if (urls.length) toast(`Uploaded ${urls.length} photo(s)`);
+      } catch (err) { toast(err.message); }
+    });
+    wireDropZone(libDrop, async (files) => {
+      try {
+        const urls = await uploadFiles(files);
+        if (urls.length) toast(`Uploaded ${urls.length} photo(s)`);
+      } catch (err) { toast(err.message); }
+    });
+
+    function renderPhotosTab() {
+      document.getElementById('nav-photos').textContent = String(uploadedFiles.length);
+      const grid = document.getElementById('photos-grid');
+      clearNode(grid);
+      if (uploadedFiles.length === 0) {
+        grid.appendChild(el('div', 'No uploaded photos.', { class: 'empty', style: 'grid-column:1/-1' }));
+        return;
+      }
+      uploadedFiles.forEach((f) => {
+        const card = el('div', null, { class: 'media-card' });
+        card.appendChild(el('img', null, { src: f.url, alt: f.filename, loading: 'lazy', style: 'cursor:zoom-in;', onclick: () => openLightbox(f.url) }));
+        const meta = el('div', null, { class: 'media-meta' });
+        meta.append(
+          el('span', f.filename, { class: 'media-name', title: f.filename }),
+          el('span', formatBytes(f.sizeBytes)),
+          el('button', '×', {
+            type: 'button', class: 'btn-xs btn-ghost', title: 'Delete file',
+            onclick: async () => {
+              if (!confirm(`Delete "${f.filename}"?`)) return;
+              await api('DELETE', `/admin/uploads/${encodeURIComponent(f.filename)}`);
+              await loadUploads();
+              toast('Deleted');
+            }
+          })
+        );
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadUploads() {
+      try {
+        const res = await api('GET', '/admin/uploads');
+        uploadedFiles = res.files || [];
+        renderPhotosTab();
+      } catch { /* ignore */ }
+    }
+
+    document.getElementById('reload-all-btn').addEventListener('click', () => loadAll('Reloaded'));
+
+    async function loadAll(doneMsg) {
+      try {
+        const [data, uploads] = await Promise.all([
+          api('GET', '/admin/data'),
+          api('GET', '/admin/uploads').catch(() => ({ files: [] }))
+        ]);
+        store = data;
+        uploadedFiles = uploads.files || [];
+        authGate.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        renderCafes();
+        renderMarcas();
+        renderDepartments();
+        renderClubs();
+        renderShuttleAi();
+        renderPhotosTab();
+        if (doneMsg) toast(doneMsg);
+      } catch (err) {
+        if (err.status === 403 || err.status === 401) {
+          showAuthGate(adminKey ? 'Invalid Admin Key' : '');
+        } else {
+          toast(err.message);
+        }
+      }
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>

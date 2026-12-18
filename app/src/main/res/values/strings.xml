@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">NUST Universe</string>
+    <string name="campus_subtitle">H-12 Campus, Islamabad</string>
+    <string name="tab_shuttles">Shuttles</string>
+    <string name="tab_cibo">Cibo</string>
+    <string name="tab_clubs">Clubs</string>
+    <string name="tab_marcas">Marcas</string>
+    <string name="contributor_portal">Contributor Portal</string>
+    <string name="enable_location">Enable Location</string>
+    <string name="recenter_map">Recenter on my location</string>
+    <string name="fit_shuttles">Fit all shuttles</string>
+    <string name="refresh_data">Refresh live data</string>
+    <string name="verified_tester_badge">Verified Tester</string>
+    <string name="navigate_back">Navigate back</string>
+    <string name="search_cafes_hint">Search cafes, zones, or dishes…</string>
+    <string name="search_clubs_hint">Search active clubs &amp; societies…</string>
+    <string name="search_marcas_hint">Search H-12 campus spots…</string>
+</resources>

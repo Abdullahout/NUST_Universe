@@ -1,0 +1,44 @@
+# Build & Gradle
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+dist/
+
+# IDE, OS & AI Studio
+/.idea/
+.DS_Store
+Thumbs.db
+.aistudio/
+metadata.json
+
+# Local config & secrets
+local.properties
+.env
+.env.local
+google-services.json
+admin-portal/admin-auth.json
+
+# Signing keys & certificates
+*.jks
+*.keystore
+*.p8
+*.p12
+
+# Compiled binaries
+*.apk
+*.aab
+*.apk.sha256
+*.aab.sha256
+admin-portal/downloads/*.apk
+admin-portal/downloads/*.aab
+
+# Node & iOS/Xcode
+node_modules/
+ios-app/build/
+DerivedData/
+*.xcuserstate

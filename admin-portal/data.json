@@ -1,0 +1,3626 @@
+{
+  "cafes": [
+    {
+      "id": "cafe_c1",
+      "shortCode": "C-1",
+      "name": "Concordia 1",
+      "zone": "Near Main Office & NBS Grounds",
+      "openHours": "08:00 AM – 09:00 PM",
+      "priceTier": "PKR 25 – 1,900",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "item_a9b6822ec9",
+          "category": "Samosa & Snacks",
+          "itemName": "Aloo Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_af7176a333",
+          "category": "Samosa & Snacks",
+          "itemName": "Vegetable Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a9531eefbc",
+          "category": "Samosa & Snacks",
+          "itemName": "Vegetable Roll",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b035a7106f",
+          "category": "Samosa & Snacks",
+          "itemName": "Chicken Samosa",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_eabd22420b",
+          "category": "Samosa & Snacks",
+          "itemName": "Chicken Roll",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0d729d4bbe",
+          "category": "Samosa & Snacks",
+          "itemName": "Samosa Chaat (Single)",
+          "pricePkr": 110,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_604cac3ee3",
+          "category": "Samosa & Snacks",
+          "itemName": "Samosa Chaat (Double)",
+          "pricePkr": 180,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c57768593c",
+          "category": "Samosa & Snacks",
+          "itemName": "Pakora Plate",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_dadad26d71",
+          "category": "Burger & Chaat",
+          "itemName": "Fruit Chaat",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9b16151d9f",
+          "category": "Burger & Chaat",
+          "itemName": "Chana Chaat / Papri Chaat",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ab51115891",
+          "category": "Burger & Chaat",
+          "itemName": "Dahi Bhalay",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9599939b3f",
+          "category": "Burger & Chaat",
+          "itemName": "Zinger Burger",
+          "pricePkr": 340,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_002a68d7e4",
+          "category": "Burger & Chaat",
+          "itemName": "Zinger Roll",
+          "pricePkr": 340,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8f28caabe3",
+          "category": "Burger & Chaat",
+          "itemName": "Chicken Tikka Burger",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3a42032b63",
+          "category": "Burger & Chaat",
+          "itemName": "Chapli Kabab Burger",
+          "pricePkr": 320,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_46343ba1d9",
+          "category": "Burger & Chaat",
+          "itemName": "Chicken Cheese Burger",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_80a982a83a",
+          "category": "Burger & Chaat",
+          "itemName": "Chicken Shawarma",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_422e27488b",
+          "category": "Pizza",
+          "itemName": "Pizza (Small)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_206f5e25f4",
+          "category": "Pizza",
+          "itemName": "Pizza (Medium)",
+          "pricePkr": 900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_904b453325",
+          "category": "Pizza",
+          "itemName": "Pizza (Large)",
+          "pricePkr": 1250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7dabe49d74",
+          "category": "Pizza",
+          "itemName": "Pizza (XL)",
+          "pricePkr": 1900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_41085517f8",
+          "category": "Pizza",
+          "itemName": "Pizza C1 Special (Small)",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b1df0e66e0",
+          "category": "Pizza",
+          "itemName": "Pizza C1 Special (Medium)",
+          "pricePkr": 1000,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_256f140b90",
+          "category": "Pizza",
+          "itemName": "Pizza C1 Special (Large)",
+          "pricePkr": 1400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0c2e84d35f",
+          "category": "Pizza",
+          "itemName": "Cheese Pizza (Small)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9812d7aba9",
+          "category": "Pizza",
+          "itemName": "Cheese Pizza (Medium)",
+          "pricePkr": 900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e5dfab0064",
+          "category": "Pizza",
+          "itemName": "Cheese Pizza (Large)",
+          "pricePkr": 1250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b6dcc88f49",
+          "category": "Pizza",
+          "itemName": "Cheese Pizza (XL)",
+          "pricePkr": 1900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a0b6546aa5",
+          "category": "Pizza",
+          "itemName": "Donut Pizza (Small)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_36e0377ef3",
+          "category": "Pizza",
+          "itemName": "Donut Pizza (Large)",
+          "pricePkr": 1250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7173f9e2a8",
+          "category": "Pizza",
+          "itemName": "Donut Pizza (XL)",
+          "pricePkr": 1900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e06e7838c6",
+          "category": "Fast Food & Sides",
+          "itemName": "Chicken Wings (6 pcs)",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_daa4df9118",
+          "category": "Fast Food & Sides",
+          "itemName": "Chicken Macaroni",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4f41d7e776",
+          "category": "Fast Food & Sides",
+          "itemName": "Anda Shami Burger",
+          "pricePkr": 190,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3f09530230",
+          "category": "Fast Food & Sides",
+          "itemName": "Shami Burger",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3c88d92de4",
+          "category": "Fast Food & Sides",
+          "itemName": "Chicken Roll Paratha",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c11d7fe28a",
+          "category": "Fast Food & Sides",
+          "itemName": "Chicken Crispy Burger",
+          "pricePkr": 340,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c4bd58458a",
+          "category": "Fries & Sandwiches",
+          "itemName": "Chicken Tikka Sandwich",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_14764fa200",
+          "category": "Fries & Sandwiches",
+          "itemName": "Chicken Club Sandwich",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_942cf0cd91",
+          "category": "Fries & Sandwiches",
+          "itemName": "Fries (Regular)",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b4a5dd75a0",
+          "category": "Fries & Sandwiches",
+          "itemName": "Fries (Large)",
+          "pricePkr": 260,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7b1d4609b3",
+          "category": "Fries & Sandwiches",
+          "itemName": "Loaded Fries (Regular)",
+          "pricePkr": 380,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_59b688155d",
+          "category": "Fries & Sandwiches",
+          "itemName": "Loaded Fries (Large)",
+          "pricePkr": 550,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_403f98fd84",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Pulao",
+          "pricePkr": 310,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2a3650c475",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Biryani",
+          "pricePkr": 310,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_17f2de5039",
+          "category": "Lunch & Dinner",
+          "itemName": "Sada Biryani",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d354d9f864",
+          "category": "Lunch & Dinner",
+          "itemName": "Sada Pulao",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ff299b2f6d",
+          "category": "Lunch & Dinner",
+          "itemName": "Egg Fried Rice",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a493c303af",
+          "category": "Lunch & Dinner",
+          "itemName": "Shashlik Rice",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_087eb15fb2",
+          "category": "Lunch & Dinner",
+          "itemName": "Manchurian Rice",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6ad2028083",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Kabuli Pulao",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4a6bbe9299",
+          "category": "Lunch & Dinner",
+          "itemName": "Aloo Shami",
+          "pricePkr": 60,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e416be2fb8",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Fried Rice",
+          "pricePkr": 330,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e8a8ca266b",
+          "category": "Lunch & Dinner",
+          "itemName": "Sada Fried Rice",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_654ae7a6a8",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Korma",
+          "pricePkr": 290,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_54faea2cc0",
+          "category": "Lunch & Dinner",
+          "itemName": "Daal / Chana / Sabzi",
+          "pricePkr": 190,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e481089316",
+          "category": "Lunch & Dinner",
+          "itemName": "Daal Mash",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_828abcd9c1",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Haleem",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_63cda5fb47",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Crispy Piece",
+          "pricePkr": 140,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5b60d7ca10",
+          "category": "Lunch & Dinner",
+          "itemName": "Roti",
+          "pricePkr": 25,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4e80b1b305",
+          "category": "Lunch & Dinner",
+          "itemName": "Naan Sada",
+          "pricePkr": 30,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c7160bc9a5",
+          "category": "Lunch & Dinner",
+          "itemName": "Roghni Naan",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c96f8dd1d5",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Karahi (Half)",
+          "pricePkr": 950,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_75cab6b564",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Karahi (Full)",
+          "pricePkr": 1800,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_729d25bdd4",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Kofta",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c7ff8d7735",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Jalfrezi",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a77c52a962",
+          "category": "Lunch & Dinner",
+          "itemName": "Chicken Chow Mein",
+          "pricePkr": 260,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_44bef82b25",
+          "category": "Hot Beverages",
+          "itemName": "Tea Pack (Single)",
+          "pricePkr": 60,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_408f8159ef",
+          "category": "Hot Beverages",
+          "itemName": "Tea Pack (Double)",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_bc2965143c",
+          "category": "Hot Beverages",
+          "itemName": "Coffee",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c395df4d43",
+          "category": "Hot Beverages",
+          "itemName": "Cardamom Tea",
+          "pricePkr": 120,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0d673b4623",
+          "category": "Hot Beverages",
+          "itemName": "Tea",
+          "pricePkr": 90,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7ae0d2f67d",
+          "category": "Shakes & Juices",
+          "itemName": "Apple Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3b89e4ae95",
+          "category": "Shakes & Juices",
+          "itemName": "Banana Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e944644da7",
+          "category": "Shakes & Juices",
+          "itemName": "Apple Banana Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e1e6265c6c",
+          "category": "Shakes & Juices",
+          "itemName": "Oreo Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e5e8ebad2d",
+          "category": "Shakes & Juices",
+          "itemName": "Banana Oreo Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_30650b7ed7",
+          "category": "Shakes & Juices",
+          "itemName": "Dates Shake",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2f5c8e6188",
+          "category": "Shakes & Juices",
+          "itemName": "Milo Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_95ed5c7c66",
+          "category": "Shakes & Juices",
+          "itemName": "Cold Coffee Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4aaba28f28",
+          "category": "Shakes & Juices",
+          "itemName": "Chocolate Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6b34c3f911",
+          "category": "Shakes & Juices",
+          "itemName": "Sweet Lime (Mosambi) Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e7cb223391",
+          "category": "Shakes & Juices",
+          "itemName": "Grapefruit Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a3c5c0ab5e",
+          "category": "Shakes & Juices",
+          "itemName": "Pineapple Juice",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9bad3f932d",
+          "category": "Shakes & Juices",
+          "itemName": "Apple Juice",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_88d63c5020",
+          "category": "Shakes & Juices",
+          "itemName": "Pomegranate Juice",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a637d26903",
+          "category": "Shakes & Juices",
+          "itemName": "Carrot Juice",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7977b3c69d",
+          "category": "Shakes & Juices",
+          "itemName": "Mango Ice Tea",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f50444593a",
+          "category": "Shakes & Juices",
+          "itemName": "Peach Ice Tea",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5e3c2a033b",
+          "category": "Shakes & Juices",
+          "itemName": "Lemon Ice Tea",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5586fac4b5",
+          "category": "Shakes & Juices",
+          "itemName": "Strawberry Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f6893d72c9",
+          "category": "Shakes & Juices",
+          "itemName": "Strawberry Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5bbf935752",
+          "category": "Shakes & Juices",
+          "itemName": "Mint Margarita",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4ea879c3ef",
+          "category": "Shakes & Juices",
+          "itemName": "Orange Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_32249a18e2",
+          "category": "Shakes & Juices",
+          "itemName": "Watermelon Juice",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_32301fe20c",
+          "category": "Shakes & Juices",
+          "itemName": "Falsa Juice",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_808a927e99",
+          "category": "BBQ",
+          "itemName": "Chicken Tikka Piece",
+          "pricePkr": 370,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b14e122716",
+          "category": "BBQ",
+          "itemName": "Chicken Tikka Boti",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f10115de0e",
+          "category": "BBQ",
+          "itemName": "Chicken Achari Boti",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_60b84924ff",
+          "category": "BBQ",
+          "itemName": "Chicken Malai Boti",
+          "pricePkr": 420,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9d4bedac0e",
+          "category": "BBQ",
+          "itemName": "Chicken Golden Boti",
+          "pricePkr": 380,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1edb9d2a8b",
+          "category": "BBQ",
+          "itemName": "Chicken Kabab",
+          "pricePkr": 390,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_75b470c155",
+          "category": "BBQ",
+          "itemName": "Chicken Reshmi Kabab",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e8a2b298a4",
+          "category": "BBQ",
+          "itemName": "Chicken Cheese Kabab",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_c2",
+      "shortCode": "C-2",
+      "name": "Concordia 2",
+      "zone": "Between SEECS & NBS",
+      "openHours": "08:00 AM – 09:30 PM",
+      "priceTier": "PKR 180 – 650",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "m_c2_1",
+          "category": "Chinese & Mains",
+          "itemName": "Chicken Chowmein (Full)",
+          "pricePkr": 420,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c2_2",
+          "category": "Snacks",
+          "itemName": "Samosa Chaat Plate",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c2_3",
+          "category": "Bakery & Sandwiches",
+          "itemName": "Chicken Croissant-wich",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c2_4",
+          "category": "Bakery & Sandwiches",
+          "itemName": "Fudge Brownie Square",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c2_5",
+          "category": "Beverages",
+          "itemName": "Cold Coffee",
+          "pricePkr": 260,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_c3",
+      "shortCode": "C-3",
+      "name": "Concordia 3",
+      "zone": "Overlooking Sports Complex",
+      "openHours": "09:00 AM – 10:30 PM",
+      "priceTier": "PKR 120 – 500",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "m_c3_1",
+          "category": "Beverages",
+          "itemName": "Signature Doodh Patti Chai",
+          "pricePkr": 120,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c3_2",
+          "category": "Fast Food",
+          "itemName": "Masala Loaded Fries",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c3_3",
+          "category": "Fast Food",
+          "itemName": "Zinger Burger",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_c3_4",
+          "category": "Beverages",
+          "itemName": "Fresh Seasonal Juice",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_c4",
+      "shortCode": "C-4",
+      "name": "Concordia 4",
+      "zone": "Near SMME & SNS Blocks",
+      "openHours": "08:30 AM – 08:30 PM",
+      "priceTier": "PKR 50 – 700",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "item_7597129a03",
+          "category": "Main (Cafeteria 4) • Fries",
+          "itemName": "French Fries (Small)",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8a53f86d30",
+          "category": "Main (Cafeteria 4) • Fries",
+          "itemName": "French Fries (Large)",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b1b5ed76ba",
+          "category": "Main (Cafeteria 4) • Fries",
+          "itemName": "Pizza Loaded Fries (Small)",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4ded93ba50",
+          "category": "Main (Cafeteria 4) • Fries",
+          "itemName": "Pizza Loaded Fries (Large)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_90f3a8c22d",
+          "category": "Main (Cafeteria 4) • Chaat",
+          "itemName": "Samosa Chaat",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f13498ae5a",
+          "category": "Main (Cafeteria 4) • Chaat",
+          "itemName": "Chana Chaat",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_99f29f8633",
+          "category": "Main (Cafeteria 4) • Chaat",
+          "itemName": "Gol Gappay (12 pcs)",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3ffe3ebbd7",
+          "category": "Main (Cafeteria 4) • Chaat",
+          "itemName": "Dahi Bhalla",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7c181c5411",
+          "category": "Main (Cafeteria 4) • Snacks & Rolls",
+          "itemName": "Aloo Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_08f7918be4",
+          "category": "Main (Cafeteria 4) • Snacks & Rolls",
+          "itemName": "Chicken Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d9e9ead449",
+          "category": "Main (Cafeteria 4) • Snacks & Rolls",
+          "itemName": "Chicken Roll",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4f7500ddd7",
+          "category": "Main (Cafeteria 4) • Wraps & Burgers",
+          "itemName": "Zingo Wrap",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e697e7ae2f",
+          "category": "Main (Cafeteria 4) • Wraps & Burgers",
+          "itemName": "Arabic Turkish Wrap",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ec194d4b73",
+          "category": "Main (Cafeteria 4) • Wraps & Burgers",
+          "itemName": "Zinger Burger",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_04726abf75",
+          "category": "Main (Cafeteria 4) • Wraps & Burgers",
+          "itemName": "Chicken Patty Burger",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8e0f9afb9f",
+          "category": "Main (Cafeteria 4) • Beverages",
+          "itemName": "Apple Shake",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6140c2a4ec",
+          "category": "Main (Cafeteria 4) • Beverages",
+          "itemName": "Banana Shake",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9e88e47bb6",
+          "category": "Main (Cafeteria 4) • Beverages",
+          "itemName": "Apple Juice",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ffb8b09c02",
+          "category": "Main (Cafeteria 4) • Beverages",
+          "itemName": "Mint Margarita",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1950f19648",
+          "category": "Main (Cafeteria 4) • Special Deals",
+          "itemName": "Deal 1",
+          "pricePkr": 700,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a08ce3c209",
+          "category": "Main (Cafeteria 4) • Special Deals",
+          "itemName": "Deal 2",
+          "pricePkr": 680,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_bfb43bca27",
+          "category": "Main (Cafeteria 4) • Special Deals",
+          "itemName": "Deal 3",
+          "pricePkr": 550,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_be0f992259",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Chicken Roll Paratha",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5d02fcf272",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Hard Spicy Roll Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_80e8eb91a0",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Zinger Roll Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e0f61643c0",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Chicken Seekh Kabab Roll",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1cedf4b3e6",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Malai Boti Paratha",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4d1a3d49f8",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Malai Boti Paratha with Cheese",
+          "pricePkr": 410,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5de75550a8",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Chicken Cheese Roll Paratha",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ed002ccf86",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Garlic Mayo Roll Paratha",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3137c9dfe2",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Chicken Roll with Garlic Mayo & Cheese",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9362dca61c",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Shapata Roll",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7086a4d65f",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Jumbo Roll Paratha",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_64fc2c76e5",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Jumbo Malai Roll Paratha",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_84b3e1fe06",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Boom Boom Roll Paratha",
+          "pricePkr": 460,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_34388b18b4",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Malai Boom Boom Paratha",
+          "pricePkr": 530,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3e1ccc33d4",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Malai Boom Boom Cheese",
+          "pricePkr": 550,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_544130d274",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Malai Boom Boom with Cheese & Garlic",
+          "pricePkr": 600,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a8c9a304cb",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Special Roll Paratha",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cf5f86108d",
+          "category": "BBQ Roll Pratha & More • BBQ Roll Paratha",
+          "itemName": "Chicken Cheese Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_51ce47b800",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Chicken Shawarma",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ed4655d981",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Chicken Cheese Shawarma",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_42d5f5fd55",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Zinger Shawarma",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a656be6501",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Grill Chicken Shawarma",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b46c73c73f",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Grill Chicken Shawarma with Cheese",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e998ebc186",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Afghan Wrap",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4987603143",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Afghan Wrap with Cheese",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cd3feb952e",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Shawarma Platter",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4ced547403",
+          "category": "BBQ Roll Pratha & More • Shawarma & Wraps",
+          "itemName": "Afghan Wrap with Cheese & Garlic Mayo",
+          "pricePkr": 460,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_58cd4ebc74",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Chicken Boti Seekh",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4481b6be89",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Malai Boti Seekh",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_734722d599",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Chicken Seekh Kebab",
+          "pricePkr": 100,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cd25c15a3e",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Chicken Tikka Chest",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8633c96759",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Chicken Tikka Leg",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ccb11650f8",
+          "category": "BBQ Roll Pratha & More • BBQ",
+          "itemName": "Beef Seekh Kabab",
+          "pricePkr": 120,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1739fbbf27",
+          "category": "BBQ Roll Pratha & More • Burgers",
+          "itemName": "Grilled Burger",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e1fc8ed1d0",
+          "category": "BBQ Roll Pratha & More • Burgers",
+          "itemName": "Patty Burger",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7d18e11e02",
+          "category": "BBQ Roll Pratha & More • Burgers",
+          "itemName": "BBQ Burger",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_26e61fbc25",
+          "category": "BBQ Roll Pratha & More • Extras / Add-ons",
+          "itemName": "Add Cheese or Extra Sauce / Dip",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_retro",
+      "shortCode": "RT",
+      "name": "Retro Cafe",
+      "zone": "Near Boys Hostels Sector",
+      "openHours": "11:00 AM – 01:00 AM",
+      "priceTier": "PKR 220 – 950",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "m_rt_1",
+          "category": "Burgers",
+          "itemName": "Double Anda Shami Burger",
+          "pricePkr": 320,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_rt_2",
+          "category": "Pasta & Pizza",
+          "itemName": "Crunchy Alfredo Pasta",
+          "pricePkr": 580,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_rt_3",
+          "category": "Pasta & Pizza",
+          "itemName": "Chicken Fajita Pizza (Medium)",
+          "pricePkr": 920,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_rt_4",
+          "category": "Beverages",
+          "itemName": "Peach Iced Tea",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_coffee_lounge",
+      "shortCode": "CL",
+      "name": "Coffee Lounge",
+      "zone": "Central Academic Walkway",
+      "openHours": "08:30 AM – 08:30 PM",
+      "priceTier": "PKR 40 – 1,900",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "item_eb4bb98892",
+          "category": "Main • Specialities",
+          "itemName": "Fettuccine Pasta (Regular)",
+          "pricePkr": 560,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_542409f633",
+          "category": "Main • Specialities",
+          "itemName": "Fettuccine Pasta (Large)",
+          "pricePkr": 1100,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3b02d92359",
+          "category": "Main • Specialities",
+          "itemName": "Grilled Chicken Pasta",
+          "pricePkr": 620,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b4550fea30",
+          "category": "Main • Specialities",
+          "itemName": "Mac & Cheese (Regular)",
+          "pricePkr": 550,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_211127b53c",
+          "category": "Main • Specialities",
+          "itemName": "Corn Dogs (1 pc)",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_694caab579",
+          "category": "Main • Specialities",
+          "itemName": "Corn Dogs (2 pcs)",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b9706e5ee8",
+          "category": "Main • Breakfast",
+          "itemName": "Lachha Paratha",
+          "pricePkr": 60,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_35ee854b40",
+          "category": "Main • Breakfast",
+          "itemName": "Chicken Paratha",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6701e56f85",
+          "category": "Main • Breakfast",
+          "itemName": "Aloo Paratha",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_987f6e4760",
+          "category": "Main • Breakfast",
+          "itemName": "Chicken Cheese Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_00ce1c9576",
+          "category": "Main • Breakfast",
+          "itemName": "Aloo Cheese Paratha",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8e61beeb73",
+          "category": "Main • Breakfast",
+          "itemName": "Omelette",
+          "pricePkr": 100,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6b0c7b73dc",
+          "category": "Main • Breakfast",
+          "itemName": "Fried Egg",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ac3cec73b6",
+          "category": "Main • Chinese (Bowls)",
+          "itemName": "Chicken Gravy with Rice",
+          "pricePkr": 560,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_30b00ea621",
+          "category": "Main • Chinese (Bowls)",
+          "itemName": "Chicken Gravy with Chowmein",
+          "pricePkr": 560,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_dc2d844bc4",
+          "category": "Main • Chinese (Bowls)",
+          "itemName": "Chicken Gravy with Combo (Rice & Chowmein)",
+          "pricePkr": 650,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9f5d895915",
+          "category": "Main • Chinese (Bowls)",
+          "itemName": "Separate Chowmein",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_dfb5cea10a",
+          "category": "Main • Pizzas",
+          "itemName": "Pizza (Small 7\")",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6812e1bef0",
+          "category": "Main • Pizzas",
+          "itemName": "Pizza (Medium 11\")",
+          "pricePkr": 1000,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c19e64f338",
+          "category": "Main • Pizzas",
+          "itemName": "Pizza (Large 13\")",
+          "pricePkr": 1300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e8f42a7e84",
+          "category": "Main • Pizzas",
+          "itemName": "Pizza (XL 15\")",
+          "pricePkr": 1500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9bc733acbf",
+          "category": "Main • Pakistani",
+          "itemName": "Chicken Biryani",
+          "pricePkr": 310,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a3b3496a89",
+          "category": "Main • Pakistani",
+          "itemName": "Biryani without Chicken",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2ac4ce9895",
+          "category": "Main • Pakistani",
+          "itemName": "Chicken Pulao",
+          "pricePkr": 310,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7c56b60d2b",
+          "category": "Main • Pakistani",
+          "itemName": "Daal / Vegetable / Chaney (Full)",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5051f2998b",
+          "category": "Main • Pakistani",
+          "itemName": "Chicken Haleem",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3fff0cf6b5",
+          "category": "Main • Pakistani",
+          "itemName": "Chicken Karahi (Full 850g)",
+          "pricePkr": 1600,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_366f17834c",
+          "category": "Main • Pakistani",
+          "itemName": "Chicken Karahi (Half 400g)",
+          "pricePkr": 900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_de9ea229ad",
+          "category": "Main • Appetizers",
+          "itemName": "Fries (Regular)",
+          "pricePkr": 180,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5b990443cd",
+          "category": "Main • Appetizers",
+          "itemName": "Fries (Large)",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_eaa126774a",
+          "category": "Main • Appetizers",
+          "itemName": "Garlic Mayo Fries",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fa2cc597ef",
+          "category": "Main • Appetizers",
+          "itemName": "Loaded Fries",
+          "pricePkr": 320,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8093daf60a",
+          "category": "Main • Appetizers",
+          "itemName": "Oyster Fries",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0c284dc228",
+          "category": "Main • Appetizers",
+          "itemName": "Crispy Chicken Wings (5 pcs)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ce480b72a1",
+          "category": "Main • Sandwiches",
+          "itemName": "Club Sandwich",
+          "pricePkr": 550,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_42f3a25d19",
+          "category": "Main • Sandwiches",
+          "itemName": "Chicken Sandwich",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_67d20b6594",
+          "category": "Main • Sandwiches",
+          "itemName": "BBQ Sandwich",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_251dbc245c",
+          "category": "Main • Sandwiches",
+          "itemName": "Chicken Fajita Sandwich",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_60b76c9978",
+          "category": "Main • Burgers",
+          "itemName": "Zinger Burger",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b25728ce9a",
+          "category": "Main • Burgers",
+          "itemName": "Grilled Chicken Burger",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d20e11a112",
+          "category": "Main • Burgers",
+          "itemName": "Jalapeno Burger",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c0a91fe84a",
+          "category": "Main • Burgers",
+          "itemName": "Mushroom Melt Burger",
+          "pricePkr": 520,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ba04a201dc",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Roll Paratha",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c8560c4e89",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Cheese Roll Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_43f3d9a624",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Jumbo Roll Paratha",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_42859574a5",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Jumbo Cheese Roll Paratha",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5e293f9ad9",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Malai Roll Paratha",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6c015cec40",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Malai Boti Cheese Roll Paratha",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_28cc5f8626",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Malai Boti Jumbo Roll Paratha",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2bd29dd9c1",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Malai Boti Jumbo Cheese Roll Paratha",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_de98925bd1",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Seekh Kabab Roll Paratha",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7df8cd28d6",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Seekh Kabab Cheese Roll Paratha",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a89198330d",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Seekh Kabab Jumbo Roll Paratha",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ff29420b97",
+          "category": "Main • Roll Paratha",
+          "itemName": "Chicken Seekh Kabab Jumbo Cheese Roll Paratha",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fec4653b65",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Tikka Boti (5 pcs)",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3f9e936bef",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Tikka Boti (8 pcs)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8f8403b165",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Malai Boti (5 pcs)",
+          "pricePkr": 380,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_dc8df1dc1d",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Malai Boti (8 pcs)",
+          "pricePkr": 500,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f00955394a",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Seekh Kabab (1 pc)",
+          "pricePkr": 180,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_14460f3443",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Seekh Kabab (4 pcs)",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d91cb243cd",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Tikka Chest Piece",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a6c79cee69",
+          "category": "Main • BBQ",
+          "itemName": "Chicken Tikka Leg Piece",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b82240d7c2",
+          "category": "Main • BBQ",
+          "itemName": "Cheese Slice (Add-on)",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9c8489d78f",
+          "category": "Main • Hot Beverages",
+          "itemName": "Chai",
+          "pricePkr": 100,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b79a165e7d",
+          "category": "Main • Hot Beverages",
+          "itemName": "Cappuccino / Latte",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_70c7939863",
+          "category": "Main • Hot Beverages",
+          "itemName": "Black Coffee",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2d9b8e2a9b",
+          "category": "Main • Hot Beverages",
+          "itemName": "Nestea",
+          "pricePkr": 110,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0b6d41b808",
+          "category": "Main • Hot Beverages",
+          "itemName": "Coffee 3 in 1",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d6045d535a",
+          "category": "Main • Hot Beverages",
+          "itemName": "Green Tea",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_65b80167a6",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Mango Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_37e41109a5",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Apple Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_69e7939650",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Apple Juice",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_92b6ff3136",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Orange Juice",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8fb9be6dd2",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Banana Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9bbe1a2260",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Carrot Juice",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0439e7a22d",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Pineapple Shake",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a447353f89",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Pineapple Juice",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c7d8c66d5c",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Peach Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8960627c66",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Peach Juice",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3b0a436946",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Oreo Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f15e0dc0bd",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Chocolate Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0166c8b8be",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Strawberry Shake",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d5309019ce",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Strawberry Juice",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d42075521e",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Mint Margarita",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2090ff6d07",
+          "category": "Cold Bar • Classic Juices & Shakes",
+          "itemName": "Lemon Mint",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b274ab8c66",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Date Shake",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8b8bbadeee",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Milo Shake",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_00580a133f",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Banana Oreo Shake",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_bf7c6b73f7",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Chocolate Banana Shake",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cc0b33ff25",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Apple, Beetroot, Carrot (ABC) Juice",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_23cbdf96a4",
+          "category": "Cold Bar • Premium Juices & Shakes",
+          "itemName": "Orange, Beetroot, Carrot Juice",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2317f9682c",
+          "category": "Cold Bar • Sweet Taste",
+          "itemName": "Kheer (Small)",
+          "pricePkr": 80,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_353ba50877",
+          "category": "Cold Bar • Sweet Taste",
+          "itemName": "Kheer (Large)",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b845f300fb",
+          "category": "Cold Bar • Sweet Taste",
+          "itemName": "Milk Bottle",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b6f4aa682a",
+          "category": "Cold Bar • Classics",
+          "itemName": "Aloo Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e13b8d63c7",
+          "category": "Cold Bar • Classics",
+          "itemName": "Chicken Samosa",
+          "pricePkr": 40,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_da960088de",
+          "category": "Cold Bar • Classics",
+          "itemName": "Qeema Samosa",
+          "pricePkr": 40,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fe95869601",
+          "category": "Cold Bar • Classics",
+          "itemName": "Malai Boti Samosa",
+          "pricePkr": 40,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_92cda7a01f",
+          "category": "Cold Bar • Classics",
+          "itemName": "Chicken Roll",
+          "pricePkr": 40,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d438363eac",
+          "category": "Cold Bar • Classics",
+          "itemName": "Seekh Kabab Roll",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_47d19944fa",
+          "category": "Cold Bar • Classics",
+          "itemName": "Samosa Chaat (Single)",
+          "pricePkr": 110,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_32bb536b44",
+          "category": "Cold Bar • Classics",
+          "itemName": "Samosa Chaat (Double)",
+          "pricePkr": 180,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_789e7f45ff",
+          "category": "Cold Bar • Refreshments",
+          "itemName": "Dahi Bhalay",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_469443721b",
+          "category": "Cold Bar • Refreshments",
+          "itemName": "Chana Chaat",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e1286d20b1",
+          "category": "Cold Bar • Refreshments",
+          "itemName": "Gol Gappay Khattay (Sour, 6 pcs)",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_04629f0c20",
+          "category": "Cold Bar • Refreshments",
+          "itemName": "Gol Gappay Meethay (Sweet, 6 pcs)",
+          "pricePkr": 180,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1b40f3318c",
+          "category": "Cold Bar • Classic Student Offer",
+          "itemName": "Single Deal (1 Person)",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_527161c8b0",
+          "category": "Cold Bar • Classic Student Offer",
+          "itemName": "Couple Deal (2 Persons)",
+          "pricePkr": 700,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2a3dcbf479",
+          "category": "Cold Bar • Classic Student Offer",
+          "itemName": "Friends Group Deal (4 Persons)",
+          "pricePkr": 1400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b0dfdd9f43",
+          "category": "Cold Bar • Student Premium Offer",
+          "itemName": "Single Deal (1 Person)",
+          "pricePkr": 480,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b2743cd934",
+          "category": "Cold Bar • Student Premium Offer",
+          "itemName": "Couple Deal (2 Persons)",
+          "pricePkr": 950,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9222154ce6",
+          "category": "Cold Bar • Student Premium Offer",
+          "itemName": "Friends Group Deal (4 Persons)",
+          "pricePkr": 1900,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e231629288",
+          "category": "Shawarma Ladz • Wraps",
+          "itemName": "Pak Authentic Shawarma",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_19b08a0af7",
+          "category": "Shawarma Ladz • Wraps",
+          "itemName": "Shawarma Ladz Wrap (Medium)",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_dcf74ee51e",
+          "category": "Shawarma Ladz • Wraps",
+          "itemName": "Shawarma Ladz Wrap (Large)",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d0d564030c",
+          "category": "Shawarma Ladz • Extras",
+          "itemName": "Cheese (Add-on)",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_margalla",
+      "shortCode": "MC",
+      "name": "Margalla Cafe",
+      "zone": "Adjacent to SADA",
+      "openHours": "09:00 AM – 08:00 PM",
+      "priceTier": "PKR 160 – 600",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "m_mc_1",
+          "category": "Sandwiches",
+          "itemName": "Grilled Chicken Panini",
+          "pricePkr": 440,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_mc_2",
+          "category": "Snacks",
+          "itemName": "Cheese Omelette Paratha",
+          "pricePkr": 240,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "m_mc_3",
+          "category": "Beverages",
+          "itemName": "Iced Americano",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_inno",
+      "shortCode": "IN",
+      "name": "Inno Cafe (NSTP)",
+      "zone": "National Science & Tech Park",
+      "openHours": "08:30 AM – 09:00 PM",
+      "priceTier": "PKR 50 – 450",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "",
+      "menuItems": [
+        {
+          "id": "item_b5f87fc093",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Zinger Burger",
+          "pricePkr": 320,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fe614a615c",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Grill Burger",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2c0c8bae0d",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Chicken Burger",
+          "pricePkr": 240,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_45afbf20a0",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Chicken Patty Burger",
+          "pricePkr": 240,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c21dda64f2",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Egg Shami Burger",
+          "pricePkr": 170,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f51344138d",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Zinger Roll Paratha",
+          "pricePkr": 360,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_70677def91",
+          "category": "Main (Fast Food) • Burgers & Rolls",
+          "itemName": "Afghani Roll",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_da174a5f87",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Masala Fries",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ae59483d1a",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Mayo Fries",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_17156559b0",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Loaded Fries",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_ef2cd58c6c",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Nuggets Fries",
+          "pricePkr": 270,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_af013900ec",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Pizza Fries",
+          "pricePkr": 400,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cac5532c0a",
+          "category": "Main (Fast Food) • Fries",
+          "itemName": "Smoke Pizza Fries",
+          "pricePkr": 450,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_19c66265b5",
+          "category": "Main (Fast Food) • Sandwiches",
+          "itemName": "Chicken Sandwich",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f8053ade39",
+          "category": "Main (Fast Food) • Sandwiches",
+          "itemName": "Club Sandwich",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_61568b9270",
+          "category": "Main (Fast Food) • Shawarma",
+          "itemName": "Chicken Shawarma",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0cbb16c5ca",
+          "category": "Main (Fast Food) • Shawarma",
+          "itemName": "Zinger Shawarma",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2a13d2b7df",
+          "category": "Main (Fast Food) • Shawarma",
+          "itemName": "Afghani Shawarma",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b0d59953de",
+          "category": "Main (Fast Food) • Shawarma",
+          "itemName": "Shawarma Platter",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b074198fc9",
+          "category": "Main (Fast Food) • Fried Items",
+          "itemName": "Fried Chicken Piece (1 pc)",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_48edc6f752",
+          "category": "Main (Fast Food) • Fried Items",
+          "itemName": "Fried Wings (5 pcs)",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e347ec5065",
+          "category": "Main (Fast Food) • Fried Items",
+          "itemName": "Samosa",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a0a6927360",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Mango Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c1bb3dda12",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Cold Coffee",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_b1ed8f035b",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Oreo Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_447ea8be2c",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Banana Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_84b119b809",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Banana Dates Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_36565c1734",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Banana Oreo Shake",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9037fc7c58",
+          "category": "Main (Whiteboard) • Shakes",
+          "itemName": "Apple Shake",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2f3ba9e394",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "A.B.C Juice",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_01a47af308",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Guava Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d8ea1d26ad",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Apple Juice",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_1c4e3f6466",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Grapes Juice",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f583b9c2e5",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Mint Margarita",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_d8b106cb12",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Pomegranate Juice",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8abc38650b",
+          "category": "Main (Whiteboard) • Juices",
+          "itemName": "Orange Juice",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2941a18965",
+          "category": "Main (Whiteboard) • Chaat",
+          "itemName": "Chana Chaat",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_46ebf96b04",
+          "category": "Main (Whiteboard) • Chaat",
+          "itemName": "Fruit Chaat",
+          "pricePkr": 210,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9fa5162b81",
+          "category": "Main (Whiteboard) • Chaat",
+          "itemName": "Dahi Bhalay",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_30ee088697",
+          "category": "Main (Whiteboard) • Chaat",
+          "itemName": "Samosa Chaat",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_13cbf5d3ed",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Chicken Biryani",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_418ebf788c",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Murgh Pulao",
+          "pricePkr": 280,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3a2480b1d5",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Chicken Mughlai",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_228367fe2e",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Chicken Jalfrezi",
+          "pricePkr": 300,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_299c680842",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Shahi Daal",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8da9216b3c",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Mix Achari Sabzi",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9807414264",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Chicken Macaroni",
+          "pricePkr": 250,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_748e4d350a",
+          "category": "Main (Whiteboard) • Desi / Lunch",
+          "itemName": "Raita",
+          "pricePkr": 50,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_42f6c1fd4f",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Simple Tea",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_21426a0d0f",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Special Tea",
+          "pricePkr": 90,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_cbd00f41dd",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Gur Tea",
+          "pricePkr": 110,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_68b5b0c91a",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Green Tea",
+          "pricePkr": 80,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_2d18ba72f9",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Milk Kahwa",
+          "pricePkr": 80,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4bae3ef5ae",
+          "category": "Quetta Zain Cafe • Tea Menu",
+          "itemName": "Special Creamy Tea",
+          "pricePkr": 110,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fe7aeb1932",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Plain Paratha",
+          "pricePkr": 70,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_416370cafd",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Chicken Paratha",
+          "pricePkr": 350,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_47d1fa2814",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Chicken Cheese Paratha",
+          "pricePkr": 380,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_55b403a0fc",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Potato Paratha",
+          "pricePkr": 160,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a98aa99bd5",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Cheese Paratha",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_07ddab9641",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Potato Cheese Paratha",
+          "pricePkr": 220,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9dd8abf044",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Cream (Malai) Paratha",
+          "pricePkr": 200,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_083fac0ced",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Egg Paratha",
+          "pricePkr": 150,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6ab5988d54",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Omelette",
+          "pricePkr": 60,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_32d93dff88",
+          "category": "Quetta Zain Cafe • Paratha & Breakfast",
+          "itemName": "Cheese Omelette",
+          "pricePkr": 140,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe_sugar_loop_nstp",
+      "shortCode": "SL",
+      "name": "Sugar Loop (NSTP)",
+      "zone": "Inside NSTP, H-12 Campus",
+      "openHours": "08:30 AM – 09:00 PM",
+      "priceTier": "PKR 120 – 799",
+      "overallRating": 0,
+      "tasteScore": 0,
+      "hygieneScore": 0,
+      "valueScore": 0,
+      "verifiedBy": "",
+      "lastVerifiedDate": "",
+      "reviewSummary": "",
+      "bannerImageUrl": "/uploads/29f840d0ab736561.jpg",
+      "menuItems": [
+        {
+          "id": "item_74b4b8a11f",
+          "category": "Signature Donuts",
+          "itemName": "Chocoholic Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_e3ef823ed0",
+          "category": "Signature Donuts",
+          "itemName": "Lotus Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9903e0f8eb",
+          "category": "Signature Donuts",
+          "itemName": "Nutella Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a0455743e5",
+          "category": "Signature Donuts",
+          "itemName": "Coffee Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_9521cd118a",
+          "category": "Signature Donuts",
+          "itemName": "Salted Caramel Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_56adba25a0",
+          "category": "Signature Donuts",
+          "itemName": "Boston Creme Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_241b4a5083",
+          "category": "Signature Donuts",
+          "itemName": "Butter Cream Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0241c0ccd3",
+          "category": "Signature Donuts",
+          "itemName": "Mix Berry Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_5c7cde905f",
+          "category": "Signature Donuts",
+          "itemName": "Brownie Filled Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8dd64d38a9",
+          "category": "Signature Donuts",
+          "itemName": "Mango Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7cab623819",
+          "category": "Signature Donuts",
+          "itemName": "Blueberry Donut",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_51084929f8",
+          "category": "Classic Donuts",
+          "itemName": "Classic Oreo Donut",
+          "pricePkr": 185,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_37ad7a91a8",
+          "category": "Classic Donuts",
+          "itemName": "Chocolate Sprinkle Donut",
+          "pricePkr": 185,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_34edb6e36e",
+          "category": "Classic Donuts",
+          "itemName": "Classic Chocolate Donut",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8a924f8313",
+          "category": "Classic Donuts",
+          "itemName": "White Chocolate Donut",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_73d51682d7",
+          "category": "Classic Donuts",
+          "itemName": "Chocolate Glazed Donut",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3df9447cb0",
+          "category": "Classic Donuts",
+          "itemName": "Vanilla Glazed Donut",
+          "pricePkr": 230,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_571e3a1aeb",
+          "category": "Fresh Bakes",
+          "itemName": "Chocolate Croissant",
+          "pricePkr": 379,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_920b94dabc",
+          "category": "Fresh Bakes",
+          "itemName": "Butter Cream Croissant",
+          "pricePkr": 370,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0f08b7da20",
+          "category": "Fresh Bakes",
+          "itemName": "Butter Croissant",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_27a912e3cb",
+          "category": "Fresh Bakes",
+          "itemName": "Baked Cinnamon",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_85fdf5451d",
+          "category": "Sandwiches",
+          "itemName": "Signature Chicken Sandwich",
+          "pricePkr": 349,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_fd135a1327",
+          "category": "Sandwiches",
+          "itemName": "Classic Scrambled Egg Sandwich",
+          "pricePkr": 349,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_671f244b6d",
+          "category": "Sandwiches",
+          "itemName": "Smoked Tikka Melt Sandwich",
+          "pricePkr": 499,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_72ab1bdf24",
+          "category": "Sandwiches",
+          "itemName": "Sizzling Fajita Sandwich",
+          "pricePkr": 499,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_4441dd4551",
+          "category": "Sandwiches",
+          "itemName": "Signature Beef Melt Sandwich",
+          "pricePkr": 499,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8249c63cb2",
+          "category": "Frappes (Blended Iced)",
+          "itemName": "Caramel Frappe",
+          "pricePkr": 799,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_3b8a47cc55",
+          "category": "Frappes (Blended Iced)",
+          "itemName": "Cookies & Cream Frappe",
+          "pricePkr": 799,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_0cf958f63c",
+          "category": "Frappes (Blended Iced)",
+          "itemName": "Hazelnut Frappe",
+          "pricePkr": 799,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_456dbafca0",
+          "category": "Frappes (Blended Iced)",
+          "itemName": "Double Chocolate Frappe",
+          "pricePkr": 799,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_41ac521de1",
+          "category": "Frappes (Blended Iced)",
+          "itemName": "Mocha Frappe",
+          "pricePkr": 799,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_6b01db021c",
+          "category": "Beverages - Chillers",
+          "itemName": "Passion Fruit Chiller",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_8a51a301a9",
+          "category": "Beverages - Chillers",
+          "itemName": "Wild Berry Chiller",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7f5349442a",
+          "category": "Beverages - Chillers",
+          "itemName": "Strawberry Chiller",
+          "pricePkr": 299,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_697d497907",
+          "category": "Beverages - Extras",
+          "itemName": "Water",
+          "pricePkr": 120,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_c15fb92551",
+          "category": "Coffees - Hot",
+          "itemName": "Cappuccino",
+          "pricePkr": 499,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_f829710d10",
+          "category": "Coffees - Hot",
+          "itemName": "Latte",
+          "pricePkr": 499,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_421b5096a5",
+          "category": "Coffees - Hot",
+          "itemName": "Spanish Latte",
+          "pricePkr": 599,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7ba06d531e",
+          "category": "Coffees - Hot",
+          "itemName": "Caramel Latte",
+          "pricePkr": 599,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_7b22bbeebc",
+          "category": "Coffees - Iced",
+          "itemName": "Iced Cappuccino",
+          "pricePkr": 599,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_403ae1d4bc",
+          "category": "Coffees - Iced",
+          "itemName": "Iced Latte",
+          "pricePkr": 599,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_bb6bbfcd68",
+          "category": "Coffees - Iced",
+          "itemName": "Iced Spanish Latte",
+          "pricePkr": 699,
+          "isAvailable": true,
+          "testerNote": ""
+        },
+        {
+          "id": "item_a8bc4ab8ff",
+          "category": "Coffees - Iced",
+          "itemName": "Iced Caramel Latte",
+          "pricePkr": 699,
+          "isAvailable": true,
+          "testerNote": ""
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "id": "club_ncsc",
+      "acronym": "NCSC",
+      "name": "NUST Community Services Club",
+      "category": "Welfare & SDG",
+      "description": "Premier student welfare organization coordinating campus blood drives, winter clothing collections, literacy outreach, and community support across Islamabad.",
+      "schoolOrOffice": "Student Affairs Directorate, H-12",
+      "isActive": true,
+      "contactEmail": "ncsc@nust.edu.pk",
+      "announcements": [
+        {
+          "id": "ann_ncsc_1",
+          "title": "Annual Winter Warmth Collection Drive",
+          "body": "Drop-off booths are open outside Concordia 1 and Concordia 2 for clean winter coats, blankets, and sweaters.",
+          "publishedAt": "2026-12-02 10:30",
+          "eventDate": "Dec 5 – Dec 10, 2026",
+          "venue": "Concordia 1 & Concordia 2 Lawns",
+          "isPinned": true,
+          "actionUrl": "https://sa.nust.edu.pk"
+        }
+      ]
+    },
+    {
+      "id": "club_acm",
+      "acronym": "ACM",
+      "name": "ACM NUST Student Chapter",
+      "category": "Tech & Academic",
+      "description": "Computing and software engineering society hosting algorithmic coding contests, systems workshops, hackathons, and technical career panels.",
+      "schoolOrOffice": "SEECS, H-12",
+      "isActive": true,
+      "contactEmail": "acm.seecs@nust.edu.pk",
+      "announcements": [
+        {
+          "id": "ann_acm_1",
+          "title": "NUST ICPC Regional Qualifier Practice Round",
+          "body": "Teams of three from all schools are invited to a timed 3-hour algorithmic problem-solving round.",
+          "publishedAt": "2026-12-02 14:15",
+          "eventDate": "Dec 6, 2026 • 02:00 PM",
+          "venue": "SEECS Computing Lab 4",
+          "isPinned": true,
+          "actionUrl": "https://seecs.nust.edu.pk"
+        }
+      ]
+    },
+    {
+      "id": "club_ieee",
+      "acronym": "IEEE",
+      "name": "IEEE NUST Student Branch",
+      "category": "Tech & Academic",
+      "description": "Technical engineering chapter advancing robotics, embedded systems, power engineering seminars, and student research symposiums.",
+      "schoolOrOffice": "SEECS & SMME, H-12",
+      "isActive": true,
+      "contactEmail": "ieee@nust.edu.pk",
+      "announcements": [
+        {
+          "id": "ann_ieee_1",
+          "title": "Embedded Systems & PCB Design Symposium",
+          "body": "Open call for project demonstrations from undergraduate engineering teams.",
+          "publishedAt": "2026-12-01 11:00",
+          "eventDate": "Dec 12, 2026 • 10:00 AM",
+          "venue": "SMME Seminar Hall",
+          "isPinned": true,
+          "actionUrl": null
+        }
+      ]
+    },
+    {
+      "id": "club_nds",
+      "acronym": "NDS",
+      "name": "NUST Debating Society",
+      "category": "Arts & Debate",
+      "description": "Official parliamentary debating and public speaking body representing NUST in national and international declamation and BP tournaments.",
+      "schoolOrOffice": "S3H & Central Auditorium",
+      "isActive": true,
+      "contactEmail": "debating@nust.edu.pk",
+      "announcements": [
+        {
+          "id": "ann_nds_1",
+          "title": "Intra-NUST Parliamentary Debate Trials",
+          "body": "British Parliamentary format trials open to freshmen and sophomores.",
+          "publishedAt": "2026-12-01 16:40",
+          "eventDate": "Dec 7, 2026 • 04:00 PM",
+          "venue": "S3H Auditorium",
+          "isPinned": true,
+          "actionUrl": null
+        }
+      ]
+    },
+    {
+      "id": "club_sports",
+      "acronym": "NSS",
+      "name": "NUST Sports Society",
+      "category": "Sports & Adventure",
+      "description": "Coordinates inter-school tournaments, NUST Olympiad logistics, and campus league fixtures across cricket, football, basketball, and squash.",
+      "schoolOrOffice": "NUST Sports Complex",
+      "isActive": true,
+      "contactEmail": "sports@nust.edu.pk",
+      "announcements": [
+        {
+          "id": "ann_sports_1",
+          "title": "Inter-School Football League Fixtures Released",
+          "body": "Group-stage kickoff schedules for SEECS, NBS, S3H, SMME, SCME, and SADA are posted.",
+          "publishedAt": "2026-12-01 19:00",
+          "eventDate": "Dec 6 – Dec 18, 2026",
+          "venue": "Main Football Ground, H-12",
+          "isPinned": true,
+          "actionUrl": null
+        }
+      ]
+    }
+  ],
+  "marcas": [
+    {
+      "id": "marca_library",
+      "name": "NUST Central Library",
+      "zone": "Academic Core",
+      "summary": "The multi-story academic centerpiece of H-12 featuring silent reading halls, group study rooms, digital archives, and panoramic lawn views facing the Margalla foothills.",
+      "bestTimeToVisit": "08:30 AM – 11:00 AM for quiet reading floors",
+      "latitude": 33.6423,
+      "longitude": 72.9906,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_lake",
+      "name": "The NUST Lake",
+      "zone": "Nature & Scenic",
+      "summary": "A tranquil man-made water body lined with stone walkways, shaded benches, and mature greenery—one of the calmest reflective spots inside the 800-acre H-12 campus.",
+      "bestTimeToVisit": "04:30 PM – Sunset",
+      "latitude": 33.6461,
+      "longitude": 72.9892,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_concordia1",
+      "name": "Concordia 1 Pavilion",
+      "zone": "Student Hubs",
+      "summary": "The iconic circular cafeteria pavilion near NUST Headquarters and NBS lawns, anchoring campus food courts, print counters, and student gatherings.",
+      "bestTimeToVisit": "11:00 AM – 02:30 PM",
+      "latitude": 33.6428,
+      "longitude": 72.9885,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_nstp",
+      "name": "National Science & Technology Park (NSTP)",
+      "zone": "Academic Core",
+      "summary": "Pakistan's flagship university-hosted science and technology park near Gate 1, housing research labs, high-tech enterprises, and startup incubators in a striking glass complex.",
+      "bestTimeToVisit": "09:00 AM – 05:00 PM (Weekdays)",
+      "latitude": 33.6458,
+      "longitude": 72.9964,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_concordia2",
+      "name": "Concordia 2 Courtyard",
+      "zone": "Student Hubs",
+      "summary": "The energetic circular food and study-break hub linking SEECS and NBS, known for its outdoor seating tables and society campaign stalls.",
+      "bestTimeToVisit": "01:00 PM – 05:00 PM",
+      "latitude": 33.6416,
+      "longitude": 72.9918,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_sada",
+      "name": "SADA Architectural Courtyard",
+      "zone": "Academic Core",
+      "summary": "The School of Art, Design and Architecture showcases bold exposed-concrete geometry, open-air design studios, and curated student installations.",
+      "bestTimeToVisit": "10:00 AM – 04:00 PM",
+      "latitude": 33.6442,
+      "longitude": 72.9921,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_trail",
+      "name": "NUST Campus Trail",
+      "zone": "Nature & Scenic",
+      "summary": "A dedicated internal walking and hiking trail winding through H-12's natural ridge and green belt, favored for morning fitness and photography.",
+      "bestTimeToVisit": "06:30 AM – 09:00 AM",
+      "latitude": 33.649,
+      "longitude": 72.9875,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_sports",
+      "name": "NUST Sports Complex & Grounds",
+      "zone": "Student Hubs",
+      "summary": "Full-scale athletic grounds featuring the main cricket pitch, football field, basketball and squash courts, swimming facility, and C-3 overlook.",
+      "bestTimeToVisit": "04:00 PM – 08:00 PM",
+      "latitude": 33.6401,
+      "longitude": 72.9862,
+      "photoUrls": []
+    },
+    {
+      "id": "marca_masjid",
+      "name": "NUST Central Campus Masjid",
+      "zone": "Academic Core",
+      "summary": "The serene architectural mosque at the spiritual heart of H-12, blending clean contemporary lines with traditional arches and peaceful courtyards.",
+      "bestTimeToVisit": "Open daily • Peaceful after Asr",
+      "latitude": 33.6435,
+      "longitude": 72.9868,
+      "photoUrls": []
+    }
+  ],
+  "departments": [
+    {
+      "id": "dept_smme",
+      "shortCode": "SMME",
+      "name": "School of Mechanical & Manufacturing Engineering",
+      "heroBadge": "EST. 2008 • NUST H-12 ISLAMABAD",
+      "heroTitle": "Welcome to NUST Universe",
+      "bannerImageUrl": "",
+      "stats": [
+        {
+          "value": "2008",
+          "label": "Founded"
+        },
+        {
+          "value": "4",
+          "label": "Departments"
+        },
+        {
+          "value": "H-12",
+          "label": "East Wing"
+        }
+      ],
+      "storyTitle": "The Story of SMME",
+      "storySubtitle": "Heritage, Innovation & Life at NUST H-12",
+      "sections": [
+        {
+          "heading": "Origins & Founding Vision (2008)",
+          "body": "Established in 2008 at the heart of the National University of Sciences and Technology's flagship H-12 campus in Islamabad, the School of Mechanical and Manufacturing Engineering (SMME) was founded to elevate Pakistan's engineering landscape through precision manufacturing, mechanical design, and applied research. From its earliest cohorts, SMME combined rigorous theoretical mechanics with intensive hands-on workshop training."
+        },
+        {
+          "heading": "Interdisciplinary Growth & Frontier Labs",
+          "body": "Over the years, SMME evolved well beyond classical mechanical engineering into a multidisciplinary powerhouse. Today, it houses four vibrant academic streams: Mechanical Engineering (ME), Design & Manufacturing Engineering (DME), Robotics & Intelligent Machine Engineering (RIME), and Biomedical Engineering & Sciences (BMES). Its specialized CNC manufacturing halls, robotics arenas, thermo-fluids rigs, and rapid-prototyping labs regularly collaborate with national aerospace, defense, automotive, and healthcare industries."
+        },
+        {
+          "heading": "Engineering Grit & Campus Culture",
+          "body": "Situated along the scenic eastern corridor of H-12—right beside Concordia 4 and the iconic starting stop of the Green-1 shuttle loop—SMME is celebrated for its unmistakable workshop culture and competitive student teams. From building custom race cars for international Formula Student circuits to engineering autonomous drones and smart prosthetics, SMME students turn late nights in the labs and chai breaks under the Margalla Hills into real-world breakthroughs."
+        }
+      ]
+    }
+  ]
+}

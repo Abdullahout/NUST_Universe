@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUST Universe — Private Post Moderation</title>
+  <style>
+    :root {
+      --bg: #ECF4F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F4F9F8;
+      --border: #CBE0DE;
+      --primary: #0D5E6E;
+      --primary-deep: #0B3B45;
+      --primary-soft: #D1F0F4;
+      --coral: #FF5A36;
+      --coral-soft: #FFE7E1;
+      --green: #0F9D6E;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --text: #0B2A32;
+      --muted: #527077;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(120deg, var(--primary-deep), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(11, 59, 69, 0.18);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-vpn { background: rgba(255,255,255,0.18); color: #E0F7FA; }
+    .badge-coral { background: var(--coral); color: #fff; }
+    .badge-teal { background: var(--primary-soft); color: var(--primary-deep); }
+    .badge-green { background: var(--green-soft); color: #065F46; }
+    .badge-amber { background: var(--amber-soft); color: #92400E; }
+    .badge-red { background: var(--red-soft); color: #991B1B; }
+    .badge-gray { background: #E2ECEB; color: #334E55; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.25); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-deep); }
+    .btn-approve { background: var(--green); color: #fff; }
+    .btn-approve:hover { filter: brightness(0.94); }
+    .btn-reject { background: var(--red); color: #fff; }
+    .btn-reject:hover { filter: brightness(0.94); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger-outline { background: var(--surface); color: var(--red); border-color: #FCA5A5; }
+    .btn-danger-outline:hover { background: var(--red-soft); }
+
+    .container {
+      max-width: 980px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Lock Screen */
+    .lock-wrap {
+      max-width: 420px;
+      margin: 64px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(11, 59, 69, 0.08);
+    }
+    .lock-wrap h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--primary-deep);
+    }
+    .lock-wrap p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input[type="password"], input[type="text"], select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      user-select: none;
+    }
+    .error-box {
+      background: var(--red-soft);
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Stats & Tabs */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+    .stat-val.coral { color: var(--coral); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 9px 14px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    /* Post Cards */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(11, 59, 69, 0.04);
+    }
+    .card.reported { border-color: #FCA5A5; background: #FFFBFB; }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .post-title {
+      margin: 4px 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .post-body {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #244047;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .post-img {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      cursor: zoom-in;
+      object-fit: cover;
+    }
+    .reports-box {
+      background: var(--red-soft);
+      border: 1px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #991B1B;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #E3EFEE;
+    }
+    .spacer { flex: 1; }
+
+    /* Users Table */
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .user-handle {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+    .user-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 22, 26, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>NUST Universe · Moderation</h1>
+        <span class="badge badge-vpn" id="clientIpBadge">LAN / VPN Only</span>
+      </div>
+      <div class="top-actions hidden" id="topActions">
+        <button class="btn-ghost" id="autoRefreshBtn" title="Toggle 15s auto-refresh">Auto: ON</button>
+        <button class="btn-ghost" id="refreshBtn">Refresh</button>
+        <button class="btn-ghost" id="lockBtn">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOCK SCREEN -->
+    <section id="lockScreen" class="lock-wrap">
+      <h2>Moderator Sign In</h2>
+      <p>Private LAN / VPN portal. Enter your Secret Admin Key to review pending student posts.</p>
+      <div id="authError" class="error-box"></div>
+      <form id="unlockForm">
+        <div class="field">
+          <label for="adminKeyInput">Secret Admin Key</label>
+          <input id="adminKeyInput" type="password" autocomplete="current-password" placeholder="Enter ADMIN_FEEDBACK_KEY" required />
+        </div>
+        <label class="check-row">
+          <input id="rememberKey" type="checkbox" />
+          Keep unlocked on this browser
+        </label>
+        <button type="submit" class="btn-primary" id="unlockBtn" style="width: 100%; padding: 12px;">
+          Unlock Moderation Queue
+        </button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val coral" id="statPending">0</div>
+          <div class="stat-label">Pending Review</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statReported">0</div>
+          <div class="stat-label">With Reports</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statPublished">0</div>
+          <div class="stat-label">Live Posts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statUsers">0</div>
+          <div class="stat-label">Verified Students</div>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="pending">
+            Pending <span class="badge badge-coral" id="tabPendingCount">0</span>
+          </button>
+          <button class="tab-btn" data-tab="published">Live Posts</button>
+          <button class="tab-btn" data-tab="users">Students</button>
+        </div>
+        <div class="shortcut-hint" id="shortcutHint">
+          Shortcuts: <kbd>A</kbd> Approve · <kbd>R</kbd> Reject · <kbd>F</kbd> Refresh
+        </div>
+      </div>
+
+      <div id="contentList" class="list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Post attachment" />
+  </div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'nust_mod_secret_key';
+    let adminKey = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY) || '';
+    let activeTab = 'pending';
+    let autoRefresh = true;
+    let refreshTimer = null;
+    let state = { stats: {}, pending: [], recentPublished: [], users: [] };
+
+    const lockScreen = document.getElementById('lockScreen');
+    const dashboard = document.getElementById('dashboard');
+    const topActions = document.getElementById('topActions');
+    const authError = document.getElementById('authError');
+    const adminKeyInput = document.getElementById('adminKeyInput');
+    const rememberKey = document.getElementById('rememberKey');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const contentList = document.getElementById('contentList');
+    const clientIpBadge = document.getElementById('clientIpBadge');
+    const autoRefreshBtn = document.getElementById('autoRefreshBtn');
+    const shortcutHint = document.getElementById('shortcutHint');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function timeAgo(ts) {
+      if (!ts) return '';
+      const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diff < 60) return `${diff}s ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return `${Math.floor(diff / 86400)}d ago`;
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function showAuthError(msg) {
+      authError.textContent = msg;
+      authError.style.display = msg ? 'block' : 'none';
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Key': adminKey,
+          ...(options.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    function lockPortal(message = '') {
+      adminKey = '';
+      sessionStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_KEY);
+      stopAutoRefresh();
+      dashboard.classList.add('hidden');
+      topActions.classList.add('hidden');
+      lockScreen.classList.remove('hidden');
+      adminKeyInput.value = '';
+      clientIpBadge.textContent = 'LAN / VPN Only';
+      showAuthError(message);
+      adminKeyInput.focus();
+    }
+
+    function startAutoRefresh() {
+      stopAutoRefresh();
+      if (autoRefresh && adminKey) {
+        refreshTimer = setInterval(() => loadQueue(true), 15000);
+      }
+    }
+    function stopAutoRefresh() {
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = null;
+    }
+
+    async function loadQueue(silent = false) {
+      if (!adminKey) return;
+      try {
+        const data = await apiFetch('/mod/api/queue', { method: 'GET' });
+        state = data;
+        lockScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        topActions.classList.remove('hidden');
+        showAuthError('');
+        if (data.clientIp) {
+          clientIpBadge.textContent = `VPN/LAN · ${data.clientIp}`;
+        }
+        render();
+        startAutoRefresh();
+      } catch (err) {
+        if (err.status === 401 || err.status === 403 || err.status === 429) {
+          lockPortal(err.message);
+        } else if (!silent) {
+          showToast(err.message || 'Could not load queue');
+        }
+      }
+    }
+
+    async function moderatePost(postId, action) {
+      try {
+        await apiFetch(`/mod/api/posts/${encodeURIComponent(postId)}/moderate`, {
+          method: 'POST',
+          body: JSON.stringify({ action })
+        });
+        const label =
+          action === 'approve' ? 'Approved & published!' :
+          action === 'approve_and_pin' ? 'Approved & pinned!' :
+          action === 'pin' ? 'Toggled pin!' :
+          'Rejected / deleted.';
+        showToast(label);
+        await loadQueue(true);
+      } catch (err) {
+        showToast(err.message || 'Action failed');
+      }
+    }
+
+    async function setUserTrust(userId, tier, handle) {
+      if (tier === 'BANNED') {
+        const ok = confirm(`Permanently ban u/${handle}? Their session will be revoked and their email hash will be blocked.`);
+        if (!ok) return;
+      }
+      try {
+        await apiFetch(`/mod/api/users/${encodeURIComponent(userId)}/trust`, {
+          method: 'POST',
+          body: JSON.stringify({ tier })
+        });
+        showToast(`u/${handle} → ${tier}`);
+        await loadQueue(true);
+      } catch (err) {
+        showToast(err.message || 'Could not update user');
+      }
+    }
+
+    function renderPostCard(post, isPendingView) {
+      const isReported = post.status === 'HIDDEN_BY_REPORTS' || (post.reports && post.reports.length > 0);
+      const statusBadge =
+        post.status === 'HIDDEN_BY_REPORTS' ? '<span class="badge badge-red">Auto-Hidden (Reports)</span>' :
+        post.status === 'PENDING_REVIEW' ? '<span class="badge badge-amber">Pending Review</span>' :
+        post.isPinned ? '<span class="badge badge-teal">Pinned</span>' : '';
+
+      const tierBadge =
+        post.authorTrustTier === 'MOD' ? '<span class="badge badge-coral">MOD</span>' :
+        post.authorTrustTier === 'TRUSTED' ? '<span class="badge badge-green">TRUSTED</span>' :
+        `<span class="badge badge-gray">NEW (${post.authorApprovedPosts ?? 0}/2)</span>`;
+
+      const reportsHtml = (post.reports && post.reports.length > 0)
+        ? `<div class="reports-box"><strong>${post.reports.length} student report(s):</strong> ${post.reports.map((r) => escapeHtml(r.reason)).join(' · ')}</div>`
+        : '';
+
+      const imgHtml = post.imageUrl
+        ? `<img class="post-img" src="${escapeHtml(post.imageUrl)}" alt="Post image" onclick="openLightbox('${escapeHtml(post.imageUrl)}')" />`
+        : '';
+
+      const canBanAuthor = post.authorId && post.authorId !== 'system_nust_universe';
+
+      const actionsHtml = isPendingView
+        ? `
+          <button class="btn-approve" onclick="moderatePost('${escapeHtml(post.id)}', 'approve')">✓ Approve</button>
+          <button class="btn-reject" onclick="moderatePost('${escapeHtml(post.id)}', 'reject')">✕ Reject</button>
+          <button class="btn-outline" onclick="moderatePost('${escapeHtml(post.id)}', 'approve_and_pin')">Approve & Pin</button>
+          <span class="spacer"></span>
+          ${canBanAuthor ? `<button class="btn-danger-outline" onclick="setUserTrust('${escapeHtml(post.authorId)}', 'BANNED', '${escapeHtml(post.authorHandle)}')">Ban u/${escapeHtml(post.authorHandle)}</button>` : ''}
+        `
+        : `
+          <button class="btn-outline" onclick="moderatePost('${escapeHtml(post.id)}', 'pin')">${post.isPinned ? 'Unpin' : 'Pin'}</button>
+          <button class="btn-danger-outline" onclick="moderatePost('${escapeHtml(post.id)}', 'delete')">Delete Post</button>
+          <span class="spacer"></span>
+          ${canBanAuthor ? `<button class="btn-danger-outline" onclick="setUserTrust('${escapeHtml(post.authorId)}', 'BANNED', '${escapeHtml(post.authorHandle)}')">Ban u/${escapeHtml(post.authorHandle)}</button>` : ''}
+        `;
+
+      return `
+        <article class="card ${isReported ? 'reported' : ''}">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="badge badge-teal">${escapeHtml(post.communityName)}</span>
+              <span class="badge badge-gray">${escapeHtml(post.flair)}</span>
+              ${statusBadge}
+              <strong>u/${escapeHtml(post.authorHandle)}</strong>
+              ${tierBadge}
+              ${post.authorEmailMasked ? `<span>${escapeHtml(post.authorEmailMasked)}</span>` : ''}
+            </div>
+            <span>${timeAgo(post.createdAt)}</span>
+          </div>
+          <h3 class="post-title">${escapeHtml(post.title)}</h3>
+          ${post.body ? `<p class="post-body">${escapeHtml(post.body)}</p>` : ''}
+          ${imgHtml}
+          ${reportsHtml}
+          <div class="card-actions">${actionsHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderUserCard(u) {
+      const badgeClass =
+        u.trustTier === 'BANNED' ? 'badge-red' :
+        u.trustTier === 'MOD' ? 'badge-coral' :
+        u.trustTier === 'TRUSTED' ? 'badge-green' : 'badge-amber';
+
+      return `
+        <article class="card">
+          <div class="user-row">
+            <div class="user-info">
+              <div class="user-handle">
+                u/${escapeHtml(u.handle)}
+                <span class="badge ${badgeClass}">${escapeHtml(u.trustTier)}</span>
+              </div>
+              <div class="user-sub">
+                ${escapeHtml(u.department)}${u.batch ? ' ' + escapeHtml(u.batch) : ''} · ${escapeHtml(u.emailMasked)} ·
+                ${u.postsCount} live · ${u.pendingPostsCount} pending · ${u.approvedPostsCount} approved
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${u.trustTier !== 'TRUSTED' ? `<button class="btn-outline" onclick="setUserTrust('${escapeHtml(u.id)}', 'TRUSTED', '${escapeHtml(u.handle)}')">Trust</button>` : ''}
+              ${u.trustTier !== 'NEW' ? `<button class="btn-outline" onclick="setUserTrust('${escapeHtml(u.id)}', 'NEW', '${escapeHtml(u.handle)}')">Set NEW</button>` : ''}
+              ${u.trustTier !== 'MOD' ? `<button class="btn-outline" onclick="setUserTrust('${escapeHtml(u.id)}', 'MOD', '${escapeHtml(u.handle)}')">Make MOD</button>` : ''}
+              ${u.trustTier !== 'BANNED'
+                ? `<button class="btn-danger-outline" onclick="setUserTrust('${escapeHtml(u.id)}', 'BANNED', '${escapeHtml(u.handle)}')">Ban</button>`
+                : `<button class="btn-approve" onclick="setUserTrust('${escapeHtml(u.id)}', 'NEW', '${escapeHtml(u.handle)}')">Unban</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const pending = state.pending || [];
+      const published = state.recentPublished || [];
+      const users = state.users || [];
+      const stats = state.stats || {};
+
+      document.getElementById('statPending').textContent = stats.pendingCount ?? pending.length;
+      document.getElementById('statReported').textContent = stats.reportedCount ?? 0;
+      document.getElementById('statPublished').textContent = stats.publishedCount ?? published.length;
+      document.getElementById('statUsers').textContent = stats.usersCount ?? users.length;
+      document.getElementById('tabPendingCount').textContent = pending.length;
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === activeTab);
+      });
+      shortcutHint.style.display = activeTab === 'pending' && pending.length > 0 ? 'block' : 'none';
+
+      if (activeTab === 'pending') {
+        contentList.innerHTML = pending.length
+          ? pending.map((p) => renderPostCard(p, true)).join('')
+          : '<div class="empty-state">All clear — no posts waiting for review.</div>';
+      } else if (activeTab === 'published') {
+        contentList.innerHTML = published.length
+          ? published.map((p) => renderPostCard(p, false)).join('')
+          : '<div class="empty-state">No published posts yet.</div>';
+      } else {
+        contentList.innerHTML = users.length
+          ? users.map(renderUserCard).join('')
+          : '<div class="empty-state">No verified students registered yet.</div>';
+      }
+    }
+
+    document.getElementById('unlockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const key = adminKeyInput.value.trim();
+      if (!key) return;
+      unlockBtn.disabled = true;
+      showAuthError('');
+      adminKey = key;
+      try {
+        await apiFetch('/mod/api/queue', { method: 'GET' });
+        if (rememberKey.checked) {
+          localStorage.setItem(STORAGE_KEY, key);
+          sessionStorage.removeItem(STORAGE_KEY);
+        } else {
+          sessionStorage.setItem(STORAGE_KEY, key);
+          localStorage.removeItem(STORAGE_KEY);
+        }
+        await loadQueue(true);
+      } catch (err) {
+        adminKey = '';
+        showAuthError(err.message || 'Access denied.');
+      } finally {
+        unlockBtn.disabled = false;
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => loadQueue(false));
+    document.getElementById('lockBtn').addEventListener('click', () => lockPortal(''));
+    autoRefreshBtn.addEventListener('click', () => {
+      autoRefresh = !autoRefresh;
+      autoRefreshBtn.textContent = autoRefresh ? 'Auto: ON' : 'Auto: OFF';
+      startAutoRefresh();
+    });
+
+    // Keyboard shortcuts when unlocked and on Pending tab
+    document.addEventListener('keydown', (e) => {
+      if (!adminKey || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const k = e.key.toLowerCase();
+      if (k === 'escape') {
+        closeLightbox();
+      } else if (k === 'f') {
+        loadQueue(false);
+      } else if (activeTab === 'pending' && state.pending && state.pending.length > 0) {
+        const topPost = state.pending[0];
+        if (k === 'a') moderatePost(topPost.id, 'approve');
+        else if (k === 'r') moderatePost(topPost.id, 'reject');
+      }
+    });
+
+    // Auto-unlock if key already saved in session/localStorage
+    if (adminKey) {
+      loadQueue(true);
+    } else {
+      adminKeyInput.focus();
+    }
+  </script>
+</body>
+</html>

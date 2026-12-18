@@ -1,0 +1,21 @@
+name: NUSTUniverse
+options:
+  bundleIdPrefix: org.ficer
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  NUSTUniverse:
+    type: application
+    platform: iOS
+    sources:
+      - path: NUSTUniverse
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.ficer.nustuniverse
+        INFOPLIST_FILE: NUSTUniverse/Info.plist
+        MARKETING_VERSION: "2.1.0"
+        CURRENT_PROJECT_VERSION: "8"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

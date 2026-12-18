@@ -1,0 +1,34 @@
+{
+  "users": [],
+  "sessions": [],
+  "otps": [],
+  "bannedEmailHashes": [],
+  "posts": [
+    {
+      "id": "post_welcome_nust",
+      "communityId": "NUST",
+      "authorId": "system_nust_universe",
+      "authorHandle": "nust_universe",
+      "authorDepartment": "NUST",
+      "authorBatch": "",
+      "authorTrustTier": "MOD",
+      "flair": "Announcement",
+      "title": "Welcome to NUST Universe",
+      "body": "c/NUST • H-12",
+      "imageUrl": "",
+      "status": "PUBLISHED",
+      "isPinned": true,
+      "reactions": {
+        "UPVOTE": [],
+        "FIRE": [],
+        "LAUGH": [],
+        "HELPFUL": [],
+        "CARE": []
+      },
+      "reports": [],
+      "createdAt": 1797406932898,
+      "updatedAt": 1797406932898
+    }
+  ],
+  "comments": []
+}

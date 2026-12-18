@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "terminalBaselineLoad": 4.14,
+  "logistic": {
+    "w": [
+      3.047980276537668,
+      -1.370066264382494,
+      -0.46485369470709637,
+      -0.696176731942997,
+      0.45,
+      0.885146305292904
+    ],
+    "b": 0.3851463052929038
+  },
+  "mlp": {
+    "w1": [
+      [
+        0.10803817088940378,
+        -0.19174315337204462,
+        -0.03604499592329376,
+        0.14643385575800494,
+        -0.15492968037469837,
+        0.14211993328390235
+      ],
+      [
+        0.02897780745097407,
+        -0.06109547310670678,
+        -0.09158779743986543,
+        0.017400950539195038,
+        -0.17481773381859966,
+        -0.2089049665406492
+      ],
+      [
+        -0.02036283262532379,
+        -0.07415927956499217,
+        0.1814816161806448,
+        -0.20955063373769464,
+        0.13961573989963655,
+        -0.2147912104461284
+      ],
+      [
+        -0.10241966825597047,
+        0.19834962274399004,
+        0.052990847292312536,
+        -0.17682921236773838,
+        -0.1354896037985327,
+        0.1451445373794286
+      ],
+      [
+        0.14555191976760398,
+        0.017036692418696476,
+        0.18291107433105935,
+        -0.10476525683734508,
+        -0.14046839748643833,
+        -0.1863847425761378
+      ],
+      [
+        0.1137790236993169,
+        0.030938434283598326,
+        0.0846379447291838,
+        0.21336344366063714,
+        0.08112198967210134,
+        -0.10809501513012947
+      ],
+      [
+        0.0016901506262001931,
+        0.02993327898784628,
+        -0.1705761322467879,
+        -0.03239540165195649,
+        0.19420151390731918,
+        -0.1607778085020982
+      ],
+      [
+        0.010547112343124354,
+        0.03366401112471067,
+        0.15505253733790597,
+        -0.22358444796882396,
+        0.07732835408751271,
+        0.0763660112857906
+      ]
+    ],
+    "b1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "w2Avail": [
+      0.22,
+      -0.22,
+      0.22,
+      -0.22,
+      0.22,
+      -0.22,
+      0.22,
+      -0.22
+    ],
+    "b2Avail": 0,
+    "w2Occ": [
+      -0.2,
+      0.2,
+      -0.2,
+      0.2,
+      -0.2,
+      0.2,
+      -0.2,
+      0.2
+    ],
+    "b2Occ": 0
+  },
+  "metrics": {
+    "sampleCount": 1,
+    "trainAccuracy": 100,
+    "avgLoss": 0.13,
+    "lastTrainedAt": 1796791898858
+  },
+  "samples": [
+    {
+      "id": "fb_1796791898858_w03ze",
+      "timestamp": 1796791898858,
+      "shuttleId": "1207894596",
+      "busNumber": "10",
+      "occupancyLevel": "PLENTY",
+      "yAvail": 0.98,
+      "yOcc": 0.2,
+      "estOccupied": 2.5,
+      "features": [
+        0.6538461538461539,
+        0.11666666666666665,
+        1,
+        0.224511563251068,
+        0,
+        1
+      ],
+      "stopName": "Gate-2",
+      "note": ""
+    }
+  ],
+  "stopTemperatures": {
+    "smme": {
+      "name": "SMME",
+      "lat": 33.63688237152271,
+      "lng": 72.98957885973518,
+      "isTerminal": true,
+      "orderIndex": 18,
+      "temperature": 0.172,
+      "lastVisitedAt": 1796791926610,
+      "visitCount": 1
+    },
+    "razi_hostels": {
+      "name": "Razi Hostels",
+      "lat": 33.63943940033493,
+      "lng": 72.98766955074845,
+      "isTerminal": false,
+      "orderIndex": 19,
+      "temperature": 0.05,
+      "lastVisitedAt": 1796792042988,
+      "visitCount": 3
+    },
+    "zakria_hostel": {
+      "name": "Zakria Hostel",
+      "lat": 33.64064109217506,
+      "lng": 72.98677041191927,
+      "isTerminal": false,
+      "orderIndex": 20,
+      "temperature": 0.201,
+      "lastVisitedAt": 1796791854429,
+      "visitCount": 3
+    },
+    "rumi_chowk": {
+      "name": "Rumi Chowk",
+      "lat": 33.64207106109346,
+      "lng": 72.98569108981118,
+      "isTerminal": false,
+      "orderIndex": 21,
+      "temperature": 0.137,
+      "lastVisitedAt": 1796791932634,
+      "visitCount": 4
+    },
+    "hbl": {
+      "name": "HBL",
+      "lat": 33.64317848145078,
+      "lng": 72.98515619202651,
+      "isTerminal": false,
+      "orderIndex": 4,
+      "temperature": 0.213,
+      "lastVisitedAt": 1796791876495,
+      "visitCount": 1
+    },
+    "iqbal_square": {
+      "name": "Iqbal Square",
+      "lat": 33.64518772769521,
+      "lng": 72.98546741609887,
+      "isTerminal": false,
+      "orderIndex": 30,
+      "temperature": 0.094,
+      "lastVisitedAt": 1796791986816,
+      "visitCount": 2
+    },
+    "asab": {
+      "name": "ASAB",
+      "lat": 33.64700821930456,
+      "lng": 72.98758605603747,
+      "isTerminal": false,
+      "orderIndex": 29,
+      "temperature": 0.089,
+      "lastVisitedAt": 1796791992830,
+      "visitCount": 3
+    },
+    "concordia_1": {
+      "name": "Concordia-1",
+      "lat": 33.64714575072462,
+      "lng": 72.99011784108376,
+      "isTerminal": false,
+      "orderIndex": 28,
+      "temperature": 0.13,
+      "lastVisitedAt": 1796792028958,
+      "visitCount": 3
+    },
+    "scme": {
+      "name": "SCME",
+      "lat": 33.646865838080195,
+      "lng": 72.9911844835183,
+      "isTerminal": false,
+      "orderIndex": 27,
+      "temperature": 0.87,
+      "lastVisitedAt": 1796791828344,
+      "visitCount": 1
+    },
+    "zainab_hostel": {
+      "name": "Zainab Hostel",
+      "lat": 33.645670993012146,
+      "lng": 72.99312995078819,
+      "isTerminal": false,
+      "orderIndex": 26,
+      "temperature": 0.061,
+      "lastVisitedAt": 1796792028958,
+      "visitCount": 3
+    },
+    "ayesha_hostel": {
+      "name": "Ayesha Hostel",
+      "lat": 33.644670228203466,
+      "lng": 72.99385496474541,
+      "isTerminal": false,
+      "orderIndex": 25,
+      "temperature": 0.078,
+      "lastVisitedAt": 1796792006865,
+      "visitCount": 3
+    },
+    "maryam_hostel": {
+      "name": "Maryam Hostel",
+      "lat": 33.64333826312048,
+      "lng": 72.99414830826609,
+      "isTerminal": false,
+      "orderIndex": 24,
+      "temperature": 0.121,
+      "lastVisitedAt": 1796791952716,
+      "visitCount": 3
+    },
+    "main_office": {
+      "name": "Main Office",
+      "lat": 33.6422292381305,
+      "lng": 72.99382665531621,
+      "isTerminal": false,
+      "orderIndex": 23,
+      "temperature": 0.126,
+      "lastVisitedAt": 1796791964731,
+      "visitCount": 3
+    },
+    "concordia_2": {
+      "name": "Concordia-2",
+      "lat": 33.64260924572266,
+      "lng": 72.98826020610583,
+      "isTerminal": false,
+      "orderIndex": 22,
+      "temperature": 0.097,
+      "lastVisitedAt": 1796791982795,
+      "visitCount": 3
+    },
+    "gate_1": {
+      "name": "Gate-1",
+      "lat": 33.649283285905184,
+      "lng": 72.99987122122053,
+      "isTerminal": true,
+      "orderIndex": 25,
+      "temperature": 1,
+      "lastVisitedAt": 1796754618112,
+      "visitCount": 0
+    },
+    "nshs": {
+      "name": "NSHS",
+      "lat": 33.64677851900065,
+      "lng": 72.99511241627371,
+      "isTerminal": false,
+      "orderIndex": 9,
+      "temperature": 1,
+      "lastVisitedAt": 1796754618112,
+      "visitCount": 0
+    },
+    "sines": {
+      "name": "SINES",
+      "lat": 33.645110785706564,
+      "lng": 72.99636643088874,
+      "isTerminal": false,
+      "orderIndex": 8,
+      "temperature": 1,
+      "lastVisitedAt": 1796754618112,
+      "visitCount": 0
+    },
+    "adm_dte": {
+      "name": "Adm Dte",
+      "lat": 33.64435784634094,
+      "lng": 72.98515590842885,
+      "isTerminal": false,
+      "orderIndex": 12,
+      "temperature": 0.167,
+      "lastVisitedAt": 1796791902546,
+      "visitCount": 1
+    },
+    "gate_2": {
+      "name": "Gate-2",
+      "lat": 33.645923584863354,
+      "lng": 72.97965188533108,
+      "isTerminal": true,
+      "orderIndex": 31,
+      "temperature": 1,
+      "lastVisitedAt": 1796754618112,
+      "visitCount": 0
+    }
+  }
+}

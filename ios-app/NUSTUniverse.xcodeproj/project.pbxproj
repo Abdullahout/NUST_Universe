@@ -1,0 +1,331 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* NUSTUniverseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* NUSTUniverseApp.swift */; };
+		A10000020000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* Theme.swift */; };
+		A10000030000000000000001 /* CommunityModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* CommunityModels.swift */; };
+		A10000040000000000000001 /* CiboModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000001 /* CiboModels.swift */; };
+		A10000050000000000000001 /* ShuttleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000050000000000000001 /* ShuttleModels.swift */; };
+		A10000060000000000000001 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000060000000000000001 /* KeychainHelper.swift */; };
+		A10000070000000000000001 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000070000000000000001 /* APIClient.swift */; };
+		A10000080000000000000001 /* ShuttleFeedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000001 /* ShuttleFeedService.swift */; };
+		A10000090000000000000001 /* CommunityViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* CommunityViewModel.swift */; };
+		A10000100000000000000001 /* ShuttlesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000001 /* ShuttlesViewModel.swift */; };
+		A10000110000000000000001 /* CiboViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000001 /* CiboViewModel.swift */; };
+		A10000120000000000000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000120000000000000001 /* MainTabView.swift */; };
+		A10000130000000000000001 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000130000000000000001 /* FeedView.swift */; };
+		A10000140000000000000001 /* ShuttlesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000140000000000000001 /* ShuttlesView.swift */; };
+		A10000150000000000000001 /* CiboView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000150000000000000001 /* CiboView.swift */; };
+		A10000160000000000000001 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000160000000000000001 /* ProfileView.swift */; };
+		A10000170000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000170000000000000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* NUSTUniverse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NUSTUniverse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000001 /* NUSTUniverseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NUSTUniverseApp.swift; sourceTree = "<group>"; };
+		B10000020000000000000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B10000030000000000000001 /* CommunityModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityModels.swift; sourceTree = "<group>"; };
+		B10000040000000000000001 /* CiboModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CiboModels.swift; sourceTree = "<group>"; };
+		B10000050000000000000001 /* ShuttleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuttleModels.swift; sourceTree = "<group>"; };
+		B10000060000000000000001 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		B10000070000000000000001 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		B10000080000000000000001 /* ShuttleFeedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuttleFeedService.swift; sourceTree = "<group>"; };
+		B10000090000000000000001 /* CommunityViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityViewModel.swift; sourceTree = "<group>"; };
+		B10000100000000000000001 /* ShuttlesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuttlesViewModel.swift; sourceTree = "<group>"; };
+		B10000110000000000000001 /* CiboViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CiboViewModel.swift; sourceTree = "<group>"; };
+		B10000120000000000000001 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		B10000130000000000000001 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
+		B10000140000000000000001 /* ShuttlesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuttlesView.swift; sourceTree = "<group>"; };
+		B10000150000000000000001 /* CiboView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CiboView.swift; sourceTree = "<group>"; };
+		B10000160000000000000001 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		B10000170000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000180000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C10000010000000000000001 /* NUSTUniverse */,
+				C10000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C10000010000000000000001 /* NUSTUniverse */ = {
+			isa = PBXGroup;
+			children = (
+				C10000100000000000000001 /* App */,
+				C10000110000000000000001 /* Models */,
+				C10000120000000000000001 /* Services */,
+				C10000130000000000000001 /* ViewModels */,
+				C10000140000000000000001 /* Views */,
+				B10000170000000000000001 /* Assets.xcassets */,
+				B10000180000000000000001 /* Info.plist */,
+			);
+			path = NUSTUniverse;
+			sourceTree = "<group>";
+		};
+		C10000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* NUSTUniverse.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C10000100000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* NUSTUniverseApp.swift */,
+				B10000020000000000000001 /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C10000110000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000030000000000000001 /* CommunityModels.swift */,
+				B10000040000000000000001 /* CiboModels.swift */,
+				B10000050000000000000001 /* ShuttleModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C10000120000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000060000000000000001 /* KeychainHelper.swift */,
+				B10000070000000000000001 /* APIClient.swift */,
+				B10000080000000000000001 /* ShuttleFeedService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C10000130000000000000001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B10000090000000000000001 /* CommunityViewModel.swift */,
+				B10000100000000000000001 /* ShuttlesViewModel.swift */,
+				B10000110000000000000001 /* CiboViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		C10000140000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10000120000000000000001 /* MainTabView.swift */,
+				B10000130000000000000001 /* FeedView.swift */,
+				B10000140000000000000001 /* ShuttlesView.swift */,
+				B10000150000000000000001 /* CiboView.swift */,
+				B10000160000000000000001 /* ProfileView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D10000010000000000000001 /* NUSTUniverse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E10000020000000000000001 /* Build configuration list for PBXNativeTarget "NUSTUniverse" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				F10000010000000000000001 /* Frameworks */,
+				R10000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NUSTUniverse;
+			productName = NUSTUniverse;
+			productReference = B10000000000000000000001 /* NUSTUniverse.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					D10000010000000000000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = E10000010000000000000001 /* Build configuration list for PBXProject "NUSTUniverse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C10000000000000000000001;
+			productRefGroup = C10000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D10000010000000000000001 /* NUSTUniverse */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000170000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* NUSTUniverseApp.swift in Sources */,
+				A10000020000000000000001 /* Theme.swift in Sources */,
+				A10000030000000000000001 /* CommunityModels.swift in Sources */,
+				A10000040000000000000001 /* CiboModels.swift in Sources */,
+				A10000050000000000000001 /* ShuttleModels.swift in Sources */,
+				A10000060000000000000001 /* KeychainHelper.swift in Sources */,
+				A10000070000000000000001 /* APIClient.swift in Sources */,
+				A10000080000000000000001 /* ShuttleFeedService.swift in Sources */,
+				A10000090000000000000001 /* CommunityViewModel.swift in Sources */,
+				A10000100000000000000001 /* ShuttlesViewModel.swift in Sources */,
+				A10000110000000000000001 /* CiboViewModel.swift in Sources */,
+				A10000120000000000000001 /* MainTabView.swift in Sources */,
+				A10000130000000000000001 /* FeedView.swift in Sources */,
+				A10000140000000000000001 /* ShuttlesView.swift in Sources */,
+				A10000150000000000000001 /* CiboView.swift in Sources */,
+				A10000160000000000000001 /* ProfileView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		E20000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E20000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NUSTUniverse/Info.plist;
+				MARKETING_VERSION = 2.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.ficer.nustuniverse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E20000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NUSTUniverse/Info.plist;
+				MARKETING_VERSION = 2.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.ficer.nustuniverse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E10000010000000000000001 /* Build configuration list for PBXProject "NUSTUniverse" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				E20000010000000000000001 /* Debug */,
+				E20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E10000020000000000000001 /* Build configuration list for PBXNativeTarget "NUSTUniverse" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				E20000030000000000000001 /* Debug */,
+				E20000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P10000010000000000000001 /* Project object */;
+}

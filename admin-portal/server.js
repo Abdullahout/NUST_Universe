@@ -490,7 +490,7 @@ const PRIVACY_POLICY_HTML = `<!DOCTYPE html>
 <body>
   <div class="card">
     <h1>Privacy Policy — NUST Universe</h1>
-    <div class="meta">Package / Bundle ID: <code>org.ficer.nustuniverse</code> · Effective December 2026</div>
+    <div class="meta">Package / Bundle ID: <code>org.ficer.nust</code> · Effective December 2026</div>
     <p>NUST Universe is an independent, unofficial campus utility and community app built for NUST students and faculty. It is not affiliated with or endorsed by NUST.</p>
     <h2>1. Information We Collect</h2>
     <ul>
@@ -528,7 +528,7 @@ const DELETE_ACCOUNT_HTML = `<!DOCTYPE html>
 <body>
   <div class="card">
     <h1>Delete Your NUST Universe Account</h1>
-    <div class="meta">App: NUST Universe (<code>org.ficer.nustuniverse</code>)</div>
+    <div class="meta">App: NUST Universe (<code>org.ficer.nust</code>)</div>
     <h2>Option 1 — Instant In-App Deletion (Recommended)</h2>
     <ol>
       <li>Open <strong>NUST Universe</strong> and go to the <strong>Profile</strong> tab.</li>

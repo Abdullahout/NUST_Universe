@@ -19,7 +19,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "org.ficer.nustuniverse"
+    applicationId = "org.ficer.nust"
     minSdk = 24
     targetSdk = 36
     versionCode = 8
